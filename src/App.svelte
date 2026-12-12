@@ -5,6 +5,7 @@
   import Seccion from "./ui/Seccion.svelte";
   import Texto from "./ui/Texto.svelte";
 
+  const inicio = import.meta.env.BASE_URL;
   const sobreMi = { id: "about", nombre: "About me" };
   const proyectos = { id: "projects", nombre: "Projects" };
   const contacto = { id: "contact", nombre: "Contact" };
@@ -41,7 +42,7 @@
     <Seccion id={proyectos.id} titulo={proyectos.nombre} icono="carpeta">
       <div class="proyectos">
         {#each contenido.proyectos as proyecto (proyecto.nombre)}
-          <Proyecto {proyecto} />
+          <Proyecto {proyecto} {inicio} />
         {/each}
       </div>
     </Seccion>

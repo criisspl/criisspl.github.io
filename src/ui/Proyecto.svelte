@@ -1,14 +1,17 @@
 <script lang="ts">
   import { hrefPublico } from "../lib/marcadores.ts";
+  import { rutaDeProyecto } from "../lib/ruta.ts";
   import type { Proyecto } from "../lib/tipos.ts";
   import EnlaceExterno from "./EnlaceExterno.svelte";
   import Texto from "./Texto.svelte";
 
   interface Props {
     proyecto: Proyecto;
+    /** Base del sitio (`/portfolio/`), para enlazar su página. */
+    inicio: string;
   }
 
-  const { proyecto }: Props = $props();
+  const { proyecto, inicio }: Props = $props();
   const href = $derived(hrefPublico(proyecto.enlace));
   const demo = $derived(proyecto.demo ? hrefPublico(proyecto.demo) : null);
 </script>
@@ -23,6 +26,9 @@
     {/each}
   </ul>
   <p class="enlace">
+    {#if proyecto.caso}
+      <a class="ver" href={rutaDeProyecto(proyecto.slug, inicio)}>Read the {proyecto.nombre} case study</a>
+    {/if}
     {#if demo}
       <EnlaceExterno href={demo}>Try {proyecto.nombre} live</EnlaceExterno>
     {/if}

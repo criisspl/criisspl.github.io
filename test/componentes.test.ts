@@ -1,10 +1,19 @@
 import { describe, expect, it } from "vitest";
 import { render } from "svelte/server";
 import NoEncontrada from "../src/ui/NoEncontrada.svelte";
+import PaginaProyecto from "../src/ui/PaginaProyecto.svelte";
 import Proyecto from "../src/ui/Proyecto.svelte";
-import type { Proyecto as DatosProyecto } from "../src/lib/tipos.ts";
+import type { CasoDeEstudio, Proyecto as DatosProyecto } from "../src/lib/tipos.ts";
 
+const inicio = "/portfolio/";
+const caso: CasoDeEstudio = {
+  problema: "Un problema",
+  funciones: ["Hace A", "Hace B"],
+  decisiones: ["Decidí C"],
+  captura: { src: "proyectos/demo.png", alt: "Pantalla de Demo" }
+};
 const proyecto: DatosProyecto = {
+  slug: "demo",
   nombre: "Demo",
   descripcion: "Una demo",
   tecnologias: ["Svelte", "TypeScript"],
@@ -13,7 +22,7 @@ const proyecto: DatosProyecto = {
 
 describe("Proyecto.svelte", () => {
   it("muestra nombre, descripción y tecnologías", () => {
-    const { body } = render(Proyecto, { props: { proyecto } });
+    const { body } = render(Proyecto, { props: { proyecto, inicio } });
     expect(body).toContain("Demo");
     expect(body).toContain("Una demo");
     expect(body).toContain("<li");
@@ -22,39 +31,81 @@ describe("Proyecto.svelte", () => {
   });
 
   it("enlaza solo cuando hay una URL https real", () => {
-    const enlazado = render(Proyecto, { props: { proyecto } }).body;
+    const enlazado = render(Proyecto, { props: { proyecto, inicio } }).body;
     expect(enlazado).toContain('href="https://ejemplo.dev"');
     expect(enlazado).toContain('target="_blank"');
     expect(enlazado).toContain('rel="noopener noreferrer"');
     expect(enlazado).toContain("View Demo on GitHub");
-    const pendiente = render(Proyecto, { props: { proyecto: { ...proyecto, enlace: "TODO: enlace" } } }).body;
+    const pendiente = render(Proyecto, {
+      props: { proyecto: { ...proyecto, enlace: "TODO: enlace" }, inicio }
+    }).body;
     expect(pendiente).not.toContain("<a ");
     expect(pendiente).toContain("data-marcador");
   });
 
   it("enlaza la demo en vivo cuando la hay, antes que GitHub", () => {
     const { body } = render(Proyecto, {
-      props: { proyecto: { ...proyecto, demo: "https://demo.ejemplo.dev" } }
+      props: { proyecto: { ...proyecto, demo: "https://demo.ejemplo.dev" }, inicio }
     });
     expect(body).toContain('href="https://demo.ejemplo.dev"');
     expect(body).toContain("Try Demo live");
     expect(body.indexOf("demo.ejemplo.dev")).toBeLessThan(body.indexOf('href="https://ejemplo.dev"'));
-    expect(render(Proyecto, { props: { proyecto } }).body).not.toContain("Try Demo live");
-    expect(
-      render(Proyecto, { props: { proyecto: { ...proyecto, demo: "http://demo.ejemplo.dev" } } }).body
-    ).not.toContain("Try Demo live");
+  });
+
+  it.each([undefined, "http://demo.ejemplo.dev", "TODO: demo"])("no enlaza la demo si es %s", (demo) => {
+    const { body } = render(Proyecto, { props: { proyecto: { ...proyecto, demo }, inicio } });
+    expect(body).not.toContain("Try Demo live");
+  });
+
+  it("enlaza a su caso de estudio solo si lo tiene", () => {
+    const conCaso = render(Proyecto, { props: { proyecto: { ...proyecto, caso }, inicio } }).body;
+    expect(conCaso).toContain('href="/portfolio/projects/demo/"');
+    expect(conCaso).toContain("Read the Demo case study");
+    expect(render(Proyecto, { props: { proyecto, inicio } }).body).not.toContain("/projects/");
   });
 
   it("no enlaza un javascript:", () => {
     const { body } = render(Proyecto, {
-      props: { proyecto: { ...proyecto, enlace: "javascript:alert(1)" } }
+      props: { proyecto: { ...proyecto, enlace: "javascript:alert(1)" }, inicio }
     });
     expect(body).not.toContain("href=");
   });
 
   it("escapa HTML del contenido", () => {
-    const { body } = render(Proyecto, { props: { proyecto: { ...proyecto, descripcion: "<img src=x>" } } });
+    const { body } = render(Proyecto, {
+      props: { proyecto: { ...proyecto, descripcion: "<img src=x>" }, inicio }
+    });
     expect(body).not.toContain("<img");
+  });
+});
+
+describe("PaginaProyecto.svelte", () => {
+  const completo = { ...proyecto, demo: "https://demo.ejemplo.dev", caso };
+
+  it("tiene un h1, las secciones del caso y vuelve a los proyectos", () => {
+    const { body } = render(PaginaProyecto, { props: { proyecto: completo, inicio } });
+    expect(body.match(/<h1/g)).toHaveLength(1);
+    for (const titulo of ["The problem", "What it does", "Key decisions", "Stack"])
+      expect(body).toContain(titulo);
+    for (const texto of ["Un problema", "Hace A", "Hace B", "Decidí C", "TypeScript"])
+      expect(body).toContain(texto);
+    expect(body).toContain('href="/portfolio/#projects"');
+  });
+
+  it("enlaza la demo y el código, y muestra la captura", () => {
+    const { body } = render(PaginaProyecto, { props: { proyecto: completo, inicio } });
+    expect(body).toContain('href="https://demo.ejemplo.dev"');
+    expect(body).toContain('href="https://ejemplo.dev"');
+    expect(body).toContain('src="/portfolio/proyectos/demo.png"');
+    expect(body).toContain('alt="Pantalla de Demo"');
+  });
+
+  it("sin demo ni captura no deja huecos", () => {
+    const { body } = render(PaginaProyecto, {
+      props: { proyecto: { ...proyecto, caso: { ...caso, captura: undefined } }, inicio }
+    });
+    expect(body).not.toContain("<img");
+    expect(body).not.toContain("live demo");
   });
 });
 
