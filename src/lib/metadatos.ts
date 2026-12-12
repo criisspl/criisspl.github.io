@@ -1,5 +1,5 @@
 import { esMarcador } from "./marcadores.ts";
-import type { Contenido } from "./tipos.ts";
+import type { Contenido, Proyecto } from "./tipos.ts";
 
 const TITULO_GENERICO = "Portfolio";
 const DESCRIPCION_GENERICA = "Personal portfolio: about me, projects and contact.";
@@ -12,6 +12,14 @@ export function tituloDe(contenido: Pick<Contenido, "nombre">): string {
 /** Descripción para buscadores: el titular real, o una genérica mientras sea un marcador. */
 export function descripcionDe(contenido: Pick<Contenido, "titular">): string {
   return esMarcador(contenido.titular) ? DESCRIPCION_GENERICA : contenido.titular;
+}
+
+/** Título de la pestaña de la página de un proyecto. */
+export function tituloDeProyecto(
+  proyecto: Pick<Proyecto, "nombre">,
+  contenido: Pick<Contenido, "nombre">
+): string {
+  return esMarcador(contenido.nombre) ? proyecto.nombre : `${proyecto.nombre} · ${contenido.nombre}`;
 }
 
 /** Escapa un texto para usarlo dentro de un atributo o elemento HTML. */

@@ -15,12 +15,13 @@ vi.mock("../src/data/contenido.ts", () => ({
 describe("claves de {#each} con duplicados", () => {
   it("Proyecto renderiza tecnologías repetidas sin lanzar", () => {
     const proyecto = {
+      slug: "p",
       nombre: "P",
       descripcion: "D",
       tecnologias: ["a", "a"],
       enlace: "https://ejemplo.dev"
     };
-    const { body } = render(Proyecto, { props: { proyecto } });
+    const { body } = render(Proyecto, { props: { proyecto, inicio: "/" } });
     expect(body.match(/<li[^>]*>a<\/li>/g)).toHaveLength(2);
   });
 
