@@ -43,22 +43,6 @@ export const contenido = {
       }
     },
     {
-      slug: "commitcat",
-      nombre: "commitcat",
-      descripcion:
-        "Go CLI that reads your staged diff and suggests a Conventional Commits message. Uses a local Ollama model by default, so your code never leaves your machine; Claude is optional with an API key.",
-      tecnologias: ["Go", "Cobra", "Ollama", "Claude API", "GitHub Actions"],
-      enlace: "https://github.com/criisspl/claude-config/tree/main/tools/commitcat"
-    },
-    {
-      slug: "pixelalt",
-      nombre: "pixelalt",
-      descripcion:
-        "Python CLI that downloads a URL's images, audits their accessibility (missing alt, wrongly empty alt, generic alt) and writes alt text with a local vision model via Ollama. Claude is optional.",
-      tecnologias: ["Python", "Typer", "httpx", "BeautifulSoup", "Ollama"],
-      enlace: "https://github.com/criisspl/claude-config/tree/main/tools/pixelalt"
-    },
-    {
       slug: "claude-config",
       nombre: "claude-config",
       descripcion:
