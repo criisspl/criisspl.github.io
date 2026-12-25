@@ -12,7 +12,7 @@
   }
 
   const { proyecto, inicio }: Props = $props();
-  const href = $derived(hrefPublico(proyecto.enlace));
+  const href = $derived(proyecto.enlace ? hrefPublico(proyecto.enlace) : null);
   const demo = $derived(proyecto.demo ? hrefPublico(proyecto.demo) : null);
 </script>
 
@@ -32,9 +32,14 @@
     {#if demo}
       <EnlaceExterno href={demo}>Try {proyecto.nombre} live</EnlaceExterno>
     {/if}
+    {#if proyecto.apk}
+      <a class="ver" href={`${inicio}${proyecto.apk}`} download
+        >Download {proyecto.nombre} for Android (APK)</a
+      >
+    {/if}
     {#if href}
       <EnlaceExterno {href}>View {proyecto.nombre} on GitHub</EnlaceExterno>
-    {:else}
+    {:else if proyecto.enlace}
       <Texto texto={proyecto.enlace} />
     {/if}
   </p>

@@ -44,6 +44,13 @@ describe("contenido", () => {
     }
   });
 
+  it("cada APK enlazada existe en public/", () => {
+    const apks = Object.keys(import.meta.glob("../public/apk/*", { query: "?url", eager: true }));
+    for (const p of contenido.proyectos) {
+      if (p.apk) expect(apks, p.nombre).toContain(`../public/${p.apk}`);
+    }
+  });
+
   it("no repite etiquetas de contacto (clave del {#each})", () => {
     const etiquetas = contenido.contactos.map((c) => c.etiqueta);
     expect(new Set(etiquetas).size).toBe(etiquetas.length);

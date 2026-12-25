@@ -64,6 +64,15 @@ describe("Proyecto.svelte", () => {
     expect(render(Proyecto, { props: { proyecto, inicio } }).body).not.toContain("/projects/");
   });
 
+  it("con APK y sin repo ofrece solo la descarga", () => {
+    const { body } = render(Proyecto, {
+      props: { proyecto: { ...proyecto, enlace: undefined, apk: "apk/demo.apk" }, inicio }
+    });
+    expect(body).toContain('href="/portfolio/apk/demo.apk" download');
+    expect(body).not.toContain("on GitHub");
+    expect(body).not.toContain("data-marcador");
+  });
+
   it("no enlaza un javascript:", () => {
     const { body } = render(Proyecto, {
       props: { proyecto: { ...proyecto, enlace: "javascript:alert(1)" }, inicio }
@@ -98,6 +107,20 @@ describe("PaginaProyecto.svelte", () => {
     expect(body).toContain('href="https://ejemplo.dev"');
     expect(body).toContain('src="/portfolio/proyectos/demo.png"');
     expect(body).toContain('alt="Pantalla de Demo"');
+  });
+
+  it("ofrece la APK y muestra el código, escapado, sin enlazar al repo", () => {
+    const codigo = [{ titulo: "Uno", explicacion: "Qué hace", fichero: "src/a.ts", codigo: "a < b" }];
+    const { body } = render(PaginaProyecto, {
+      props: {
+        proyecto: { ...completo, enlace: undefined, apk: "apk/demo.apk", caso: { ...caso, codigo } },
+        inicio
+      }
+    });
+    expect(body).toContain('href="/portfolio/apk/demo.apk" download');
+    expect(body).toContain("Code highlights");
+    expect(body).toContain("a &lt; b");
+    expect(body).not.toContain("on GitHub");
   });
 
   it("sin demo ni captura no deja huecos", () => {

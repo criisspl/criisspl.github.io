@@ -1,6 +1,7 @@
-// Único fichero con textos personales. Todo lo que empieza por «TODO:» está pendiente de que Cristina
+// Único fichero con textos personales (los fragmentos de código van en fragmentos.ts). Todo lo que empieza por «TODO:» está pendiente de que Cristina
 // lo escriba: no se inventa nada sobre ella. Al sustituir un marcador, la web lo muestra como texto normal.
 import type { Contenido } from "../lib/tipos.ts";
+import { fragmentos } from "./fragmentos.ts";
 
 export const contenido = {
   nombre: "Cristina Santos",
@@ -16,7 +17,7 @@ export const contenido = {
       descripcion:
         "Web app that finds your color palette, body type and style, stores your clothes and builds outfits for the occasion and the weather. Data stays on your device; AI is optional and asks permission.",
       tecnologias: ["Svelte 5", "TypeScript", "Vite", "IndexedDB", "Cloudflare Workers"],
-      enlace: "https://github.com/criisspl/showroom",
+      apk: "apk/showroom.apk",
       demo: "https://showroom.santosplazacristina.workers.dev/",
       caso: {
         problema:
@@ -36,6 +37,7 @@ export const contenido = {
           "The interface is moving from plain JavaScript to Svelte 5 one screen at a time, with each screen's logic in a tested TypeScript module.",
           "No third-party fonts, scripts or CDNs: everything is served by the app itself."
         ],
+        codigo: fragmentos.showroom,
         captura: {
           src: "proyectos/showroom.png",
           alt: "Showroom on a phone (Spanish UI): the \u201cWhat do I wear?\u201d screen with today\u2019s occasion and weather and a first outfit built from the wardrobe"
@@ -56,7 +58,7 @@ export const contenido = {
       descripcion:
         "Upload your CV as a PDF, say what you're looking for, and AI scores job offers from 0 to 100 by how well they fit you. Data stays in your browser; use the app's AI or your own, including local Ollama.",
       tecnologias: ["Next.js", "TypeScript", "Dexie", "Upstash", "Groq", "Ollama"],
-      enlace: "https://github.com/criisspl/buscador-ofertas",
+      apk: "apk/job-offer-finder.apk",
       demo: "https://buscador-ofertas-gamma.vercel.app/",
       caso: {
         problema:
@@ -77,6 +79,7 @@ export const contenido = {
           "Backups are encrypted in the browser (PBKDF2, HKDF and AES-GCM); the server only keeps the encrypted blob.",
           "No LinkedIn scraping: only job APIs that allow it."
         ],
+        codigo: fragmentos.jobOfferFinder,
         captura: {
           src: "proyectos/job-offer-finder.png",
           alt: "Job offer finder in demo mode on a phone (Spanish UI): offers scored 95 out of 100 with the requirements the profile meets"
@@ -89,7 +92,7 @@ export const contenido = {
       descripcion:
         "Personal finance web app that compares your monthly income and spending against 6 money rules. Your data is encrypted in the browser with a password only you know: the server stores a block nobody else can read.",
       tecnologias: ["React 19", "TypeScript", "Vite", "Supabase", "Web Crypto", "Vitest"],
-      enlace: "https://github.com/criisspl/gestor-finanzas",
+      apk: "apk/finance-tracker.apk",
       demo: "https://gestor-finanzas-8rd.pages.dev/",
       caso: {
         problema:
@@ -107,6 +110,7 @@ export const contenido = {
           "Repository pattern: the interface does not know where data lives. You choose your own Supabase, this browser (encrypted) or sample data, so anyone can try it without an account.",
           "The rules are pure functions in a single file, tested with Vitest without a browser or a database."
         ],
+        codigo: fragmentos.financeTracker,
         captura: {
           src: "proyectos/finance-tracker.png",
           alt: "Finance tracker in demo mode (Spanish UI): the month\u2019s income, spending, investment and savings, a breakdown bar by category, and the 6 money rules with a status for each"

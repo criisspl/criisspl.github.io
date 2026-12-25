@@ -11,7 +11,7 @@
   }
 
   const { proyecto, inicio }: Props = $props();
-  const codigo = $derived(hrefPublico(proyecto.enlace));
+  const codigo = $derived(proyecto.enlace ? hrefPublico(proyecto.enlace) : null);
   const demo = $derived(proyecto.demo ? hrefPublico(proyecto.demo) : null);
   const caso = $derived(proyecto.caso);
 </script>
@@ -32,12 +32,20 @@
         {#if demo}
           <EnlaceExterno href={demo}>Try the live demo</EnlaceExterno>
         {/if}
+        {#if proyecto.apk}
+          <a class="ver" href={`${inicio}${proyecto.apk}`} download>Download for Android (APK)</a>
+        {/if}
         {#if codigo}
           <EnlaceExterno href={codigo}>View the code on GitHub</EnlaceExterno>
-        {:else}
+        {:else if proyecto.enlace}
           <Texto texto={proyecto.enlace} />
         {/if}
       </p>
+      {#if demo && proyecto.apk}
+        <p class="nota">
+          On Windows or Linux, open the live demo in Chrome or Edge and choose “Install” in the address bar.
+        </p>
+      {/if}
     </header>
 
     {#if caso}
@@ -70,6 +78,24 @@
           {/each}
         </ul>
       </section>
+
+      {#if caso.codigo?.length}
+        <section aria-labelledby="t-codigo">
+          <h2 id="t-codigo">Code highlights</h2>
+          <p>Real excerpts from the app. Names and comments are in Spanish.</p>
+          {#each caso.codigo as fragmento, i (i)}
+            <h3 id={`t-codigo-${i}`}>{fragmento.titulo}</h3>
+            <p>{fragmento.explicacion}</p>
+            <figure class="fragmento">
+              <figcaption>{fragmento.fichero}</figcaption>
+              <!-- Enfocable: con el teclado también se puede desplazar en horizontal. -->
+              <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
+              <pre tabindex="0" role="region" aria-labelledby={`t-codigo-${i}`}><code>{fragmento.codigo}</code
+                ></pre>
+            </figure>
+          {/each}
+        </section>
+      {/if}
     {/if}
 
     <section aria-labelledby="t-stack">
@@ -148,6 +174,37 @@
     flex-wrap: wrap;
     gap: var(--espacio-2) var(--espacio-6);
     margin: var(--espacio-6) 0 0;
+  }
+  .nota {
+    color: var(--suave);
+    font-size: var(--texto-sm);
+    margin: var(--espacio-4) 0 0;
+  }
+  h3 {
+    color: var(--texto);
+    font-size: var(--texto-md);
+    margin: var(--espacio-8) 0 var(--espacio-2);
+  }
+  .fragmento {
+    background: var(--panel);
+    border: var(--grosor-fino) solid var(--borde);
+    margin: 0;
+  }
+  .fragmento figcaption {
+    border-bottom: var(--grosor-fino) solid var(--borde);
+    color: var(--suave);
+    font: 500 var(--texto-xs) / 1.5 var(--mono);
+    overflow-wrap: anywhere;
+    padding: var(--espacio-2) var(--espacio-4);
+  }
+  pre {
+    font: 500 var(--texto-xs) / 1.6 var(--mono);
+    margin: 0;
+    overflow-x: auto;
+    padding: var(--espacio-4);
+  }
+  code {
+    font: inherit;
   }
   .captura {
     border: var(--grosor-borde) solid var(--borde);

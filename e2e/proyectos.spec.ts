@@ -9,19 +9,19 @@ test.describe("página de un proyecto", () => {
     await expect(page).toHaveTitle(/^Showroom/);
   });
 
-  test("tiene el caso de estudio, la demo, el código y vuelve a los proyectos", async ({ page }) => {
+  test("tiene el caso de estudio, la demo, el código, la APK y vuelve a los proyectos", async ({ page }) => {
     await page.goto("projects/showroom/");
-    for (const titulo of ["The problem", "What it does", "Key decisions", "Stack"]) {
+    for (const titulo of ["The problem", "What it does", "Key decisions", "Code highlights", "Stack"]) {
       await expect(page.getByRole("heading", { level: 2, name: titulo })).toBeVisible();
     }
     await expect(page.getByRole("link", { name: /Try the live demo/ })).toHaveAttribute(
       "href",
       /^https:\/\//
     );
-    await expect(page.getByRole("link", { name: /View the code on GitHub/ })).toHaveAttribute(
-      "href",
-      /github\.com/
-    );
+    const apk = page.getByRole("link", { name: "Download for Android (APK)" });
+    const respuesta = await page.request.get(await apk.evaluate((a: HTMLAnchorElement) => a.href));
+    expect(respuesta.ok()).toBe(true);
+    expect((await respuesta.body()).subarray(0, 2).toString()).toBe("PK");
     await page
       .getByRole("navigation", { name: "Breadcrumb" })
       .getByRole("link", { name: "All projects" })
