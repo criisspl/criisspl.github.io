@@ -8,10 +8,10 @@
   interface Props {
     project: Project;
     /** Site base (`/`), to link to its page. */
-    home: string;
+    base: string;
   }
 
-  const { project, home }: Props = $props();
+  const { project, base }: Props = $props();
   const href = $derived(project.repo ? publicHref(project.repo) : null);
   const demo = $derived(project.demo ? publicHref(project.demo) : null);
 </script>
@@ -27,13 +27,13 @@
   </ul>
   <p class="links">
     {#if project.caseStudy}
-      <a class="content-link" href={projectPath(project.slug, home)}>Read the {project.name} case study</a>
+      <a class="content-link" href={projectPath(project.slug, base)}>Read the {project.name} case study</a>
     {/if}
     {#if demo}
       <ExternalLink href={demo}>Try {project.name} live</ExternalLink>
     {/if}
     {#if project.apk}
-      <a class="content-link" href={`${home}${project.apk}`} download
+      <a class="content-link" href={`${base}${project.apk}`} download
         >Download {project.name} for Android (APK)</a
       >
     {/if}
@@ -48,12 +48,12 @@
 <style>
   .card {
     background: var(--panel);
-    border: var(--border-width) solid var(--border);
+    border: var(--border-width) solid var(--color-border);
     box-shadow: var(--shadow-pixel);
     padding: var(--space-6);
   }
   h3 {
-    color: var(--text);
+    color: var(--color-text);
     font-size: var(--title-3);
     margin-bottom: var(--space-2);
   }
@@ -76,7 +76,7 @@
   }
   .tags li {
     border: var(--border-thin) solid var(--muted);
-    color: var(--text);
+    color: var(--color-text);
     font: 500 var(--text-xs) / 1.5 var(--mono);
     padding: calc(var(--space-1) / 2) var(--space-2);
   }

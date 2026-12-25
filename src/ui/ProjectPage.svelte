@@ -7,10 +7,10 @@
   interface Props {
     project: Project;
     /** Site base (`/`). */
-    home: string;
+    base: string;
   }
 
-  const { project, home }: Props = $props();
+  const { project, base }: Props = $props();
   const repoHref = $derived(project.repo ? publicHref(project.repo) : null);
   const demo = $derived(project.demo ? publicHref(project.demo) : null);
   const caseStudy = $derived(project.caseStudy);
@@ -20,7 +20,7 @@
 
 <div class="page">
   <nav aria-label="Breadcrumb">
-    <a class="back" href={`${home}#projects`}><span aria-hidden="true">&lt;&nbsp;</span>All projects</a>
+    <a class="back" href={`${base}#projects`}><span aria-hidden="true">&lt;&nbsp;</span>All projects</a>
   </nav>
 
   <main id="content" tabindex="-1">
@@ -33,7 +33,7 @@
           <ExternalLink href={demo}>Try the live demo</ExternalLink>
         {/if}
         {#if project.apk}
-          <a class="content-link" href={`${home}${project.apk}`} download>Download for Android (APK)</a>
+          <a class="content-link" href={`${base}${project.apk}`} download>Download for Android (APK)</a>
         {/if}
         {#if repoHref}
           <ExternalLink href={repoHref}>View the code on GitHub</ExternalLink>
@@ -52,7 +52,7 @@
       {#if caseStudy.screenshot}
         <figure class="screenshot">
           <img
-            src={`${home}${caseStudy.screenshot.src}`}
+            src={`${base}${caseStudy.screenshot.src}`}
             alt={caseStudy.screenshot.alt}
             loading="lazy"
             decoding="async"
@@ -114,7 +114,7 @@
   </main>
 
   <footer>
-    <a class="back" href={`${home}#projects`}
+    <a class="back" href={`${base}#projects`}
       ><span aria-hidden="true">&lt;&nbsp;</span>Back to all projects</a
     >
   </footer>
@@ -144,7 +144,7 @@
   }
   .back {
     align-items: center;
-    color: var(--text);
+    color: var(--color-text);
     display: inline-flex;
     font: 500 var(--text-sm) var(--mono);
     min-height: var(--touch-min);
@@ -162,7 +162,7 @@
     margin: 0 0 var(--space-2);
   }
   h1 {
-    color: var(--text);
+    color: var(--color-text);
     font-size: var(--title-1);
     margin-bottom: var(--space-4);
     overflow-wrap: anywhere;
@@ -186,17 +186,17 @@
     margin: var(--space-4) 0 0;
   }
   h3 {
-    color: var(--text);
+    color: var(--color-text);
     font-size: var(--text-md);
     margin: var(--space-8) 0 var(--space-2);
   }
   .snippet {
     background: var(--panel);
-    border: var(--border-thin) solid var(--border);
+    border: var(--border-thin) solid var(--color-border);
     margin: 0;
   }
   .snippet figcaption {
-    border-bottom: var(--border-thin) solid var(--border);
+    border-bottom: var(--border-thin) solid var(--color-border);
     color: var(--muted);
     font: 500 var(--text-xs) / 1.5 var(--mono);
     overflow-wrap: anywhere;
@@ -212,7 +212,7 @@
     font: inherit;
   }
   .screenshot {
-    border: var(--border-width) solid var(--border);
+    border: var(--border-width) solid var(--color-border);
     box-shadow: var(--shadow-pixel);
     margin: 0 0 var(--space-12);
     max-width: 24rem;
@@ -226,7 +226,7 @@
     padding-bottom: var(--space-8);
   }
   h2 {
-    color: var(--text);
+    color: var(--color-text);
     font-size: var(--title-3);
     margin-bottom: var(--space-3);
   }
@@ -242,7 +242,7 @@
   }
   .tags li {
     border: var(--border-thin) solid var(--muted);
-    color: var(--text);
+    color: var(--color-text);
     font: 500 var(--text-xs) / 1.5 var(--mono);
     margin: 0;
     padding: calc(var(--space-1) / 2) var(--space-2);
@@ -251,7 +251,7 @@
     margin-top: 0;
   }
   footer {
-    border-top: var(--border-width) solid var(--border);
+    border-top: var(--border-width) solid var(--color-border);
     padding-top: var(--space-6);
   }
 </style>

@@ -21,7 +21,7 @@ describe("{#each} keys with duplicates", () => {
       technologies: ["a", "a"],
       repo: "https://example.dev"
     };
-    const { body } = render(Project, { props: { project, home: "/" } });
+    const { body } = render(Project, { props: { project, base: "/" } });
     expect(body.match(/<li[^>]*>a<\/li>/g)).toHaveLength(2);
   });
 

@@ -23,7 +23,7 @@
     padding-bottom: var(--space-14);
   }
   .divided {
-    border-top: var(--border-width) solid var(--border);
+    border-top: var(--border-width) solid var(--color-border);
     padding: var(--space-8) 0 0;
   }
   h2 {

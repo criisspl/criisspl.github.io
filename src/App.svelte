@@ -5,7 +5,7 @@
   import Section from "./ui/Section.svelte";
   import PlaceholderText from "./ui/PlaceholderText.svelte";
 
-  const home = import.meta.env.BASE_URL;
+  const base = import.meta.env.BASE_URL;
   const about = { id: "about", name: "About me" };
   const projects = { id: "projects", name: "Projects" };
   const contact = { id: "contact", name: "Contact" };
@@ -42,7 +42,7 @@
     <Section id={projects.id} title={projects.name} icon="folder">
       <div class="projects">
         {#each content.projects as project (project.name)}
-          <Project {project} {home} />
+          <Project {project} {base} />
         {/each}
       </div>
     </Section>
@@ -102,7 +102,7 @@
   nav a {
     align-items: center;
     border-left: var(--border-width) solid transparent;
-    color: var(--text);
+    color: var(--color-text);
     display: flex;
     font: 500 var(--text-sm) var(--mono);
     min-height: var(--touch-min);
@@ -110,7 +110,7 @@
     text-decoration: none;
   }
   nav a:hover {
-    border-left-color: var(--border);
+    border-left-color: var(--color-border);
     color: var(--accent);
   }
   main {
@@ -121,7 +121,7 @@
     padding-bottom: var(--space-14);
   }
   h1 {
-    color: var(--text);
+    color: var(--color-text);
     font-size: var(--title-1);
     margin-bottom: var(--space-2);
     overflow-wrap: anywhere;

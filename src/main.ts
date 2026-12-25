@@ -24,9 +24,9 @@ if (isHome(location.pathname, base)) {
   target.replaceChildren(); // prerendered (project page) or, on the 404, the home page
   if (project) {
     document.title = projectTitle(project, content);
-    mount(ProjectPage, { target, props: { project, home: base } });
+    mount(ProjectPage, { target, props: { project, base } });
   } else {
     document.title = "Page not found";
-    mount(NotFound, { target, props: { home: base } });
+    mount(NotFound, { target, props: { base } });
   }
 }

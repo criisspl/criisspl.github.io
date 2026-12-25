@@ -1,15 +1,15 @@
 <script lang="ts">
   interface Props {
-    home: string;
+    base: string;
   }
 
-  const { home }: Props = $props();
+  const { base }: Props = $props();
 </script>
 
 <main class="page">
   <h1>404</h1>
   <p>This page doesn't exist.</p>
-  <p><a href={home}>Back to home</a></p>
+  <p><a href={base}>Back to home</a></p>
 </main>
 
 <style>

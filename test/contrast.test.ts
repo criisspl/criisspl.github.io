@@ -38,7 +38,7 @@ describe("WCAG AA contrast of the color tokens", () => {
     expect(contrast(color(fg), color(bg))).toBeGreaterThanOrEqual(4.5);
   });
 
-  it.each(["bg", "panel"])("border --border on --%s >= 3", (bg) => {
+  it.each(["bg", "panel"])("border --color-border on --%s >= 3", (bg) => {
     expect(contrast(color("border"), color(bg))).toBeGreaterThanOrEqual(3);
   });
 });

@@ -3,10 +3,10 @@
 :root {
   --bg: #14102b;
   --panel: #1f1a42;
-  --text: #f2eefc;
+  --color-text: #f2eefc;
   --muted: #c3bbe6;
   --accent: #ff9ec7;
-  --border: #8f7bff;
+  --color-border: #8f7bff;
   --warning: #ff9ec7; /* TODO placeholders: same pink, told apart by the dashed border */
   --sans: Inter, system-ui, sans-serif;
   --mono: "JetBrains Mono", ui-monospace, monospace;
@@ -46,7 +46,7 @@
   --width-sidebar: 12.5rem;
   --border-width: 4px;
   --border-thin: 2px;
-  --shadow-pixel: 6px 6px 0 var(--border);
+  --shadow-pixel: 6px 6px 0 var(--color-border);
   --touch-min: 44px; /* minimum touch target */
 
   color-scheme: dark;
@@ -65,7 +65,7 @@ html {
 body {
   margin: 0;
   background: var(--bg);
-  color: var(--text);
+  color: var(--color-text);
   font: var(--text-md)/1.7 var(--sans);
 }
 
@@ -87,7 +87,7 @@ a:hover {
 }
 
 :focus-visible {
-  outline: 3px solid var(--text);
+  outline: 3px solid var(--color-text);
   outline-offset: 3px; /* one-off focus offset */
 }
 

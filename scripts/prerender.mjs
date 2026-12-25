@@ -32,7 +32,7 @@ try {
   const title = escapeHtml(titleOf(content));
   const description = escapeHtml(descriptionOf(content));
   for (const project of content.projects.filter((p) => p.caseStudy)) {
-    const html = withBody(template, render(ProjectPage, { props: { project, home: base } }).body)
+    const html = withBody(template, render(ProjectPage, { props: { project, base } }).body)
       .replaceAll(title, escapeHtml(projectTitle(project, content)))
       .replaceAll(description, escapeHtml(project.description));
     const folder = `dist/projects/${project.slug}`;

@@ -5,7 +5,7 @@ import ProjectPage from "../src/ui/ProjectPage.svelte";
 import Project from "../src/ui/Project.svelte";
 import type { CaseStudy, Project as ProjectData } from "../src/lib/types.ts";
 
-const home = "/portfolio/";
+const base = "/portfolio/";
 const caseStudy: CaseStudy = {
   problem: "A problem",
   features: ["Does A", "Does B"],
@@ -22,7 +22,7 @@ const project: ProjectData = {
 
 describe("Project.svelte", () => {
   it("shows name, description and technologies", () => {
-    const { body } = render(Project, { props: { project, home } });
+    const { body } = render(Project, { props: { project, base } });
     expect(body).toContain("Demo");
     expect(body).toContain("A sample");
     expect(body).toContain("<li");
@@ -31,13 +31,13 @@ describe("Project.svelte", () => {
   });
 
   it("links only when there is a real https URL", () => {
-    const linked = render(Project, { props: { project, home } }).body;
+    const linked = render(Project, { props: { project, base } }).body;
     expect(linked).toContain('href="https://example.dev"');
     expect(linked).toContain('target="_blank"');
     expect(linked).toContain('rel="noopener noreferrer"');
     expect(linked).toContain("View Demo on GitHub");
     const pending = render(Project, {
-      props: { project: { ...project, repo: "TODO: link" }, home }
+      props: { project: { ...project, repo: "TODO: link" }, base }
     }).body;
     expect(pending).not.toContain("<a ");
     expect(pending).toContain("data-placeholder");
@@ -45,7 +45,7 @@ describe("Project.svelte", () => {
 
   it("links the live demo when there is one, before GitHub", () => {
     const { body } = render(Project, {
-      props: { project: { ...project, demo: "https://demo.example.dev" }, home }
+      props: { project: { ...project, demo: "https://demo.example.dev" }, base }
     });
     expect(body).toContain('href="https://demo.example.dev"');
     expect(body).toContain("Try Demo live");
@@ -55,21 +55,21 @@ describe("Project.svelte", () => {
   it.each([undefined, "http://demo.example.dev", "TODO: demo"])(
     "does not link the demo if it is %s",
     (demo) => {
-      const { body } = render(Project, { props: { project: { ...project, demo }, home } });
+      const { body } = render(Project, { props: { project: { ...project, demo }, base } });
       expect(body).not.toContain("Try Demo live");
     }
   );
 
   it("links to its case study only if it has one", () => {
-    const withCase = render(Project, { props: { project: { ...project, caseStudy }, home } }).body;
+    const withCase = render(Project, { props: { project: { ...project, caseStudy }, base } }).body;
     expect(withCase).toContain('href="/portfolio/projects/demo/"');
     expect(withCase).toContain("Read the Demo case study");
-    expect(render(Project, { props: { project, home } }).body).not.toContain("/projects/");
+    expect(render(Project, { props: { project, base } }).body).not.toContain("/projects/");
   });
 
   it("with an APK and no repo offers only the download", () => {
     const { body } = render(Project, {
-      props: { project: { ...project, repo: undefined, apk: "apk/demo.apk" }, home }
+      props: { project: { ...project, repo: undefined, apk: "apk/demo.apk" }, base }
     });
     expect(body).toContain('href="/portfolio/apk/demo.apk" download');
     expect(body).not.toContain("on GitHub");
@@ -78,14 +78,14 @@ describe("Project.svelte", () => {
 
   it("does not link a javascript: URL", () => {
     const { body } = render(Project, {
-      props: { project: { ...project, repo: "javascript:alert(1)" }, home }
+      props: { project: { ...project, repo: "javascript:alert(1)" }, base }
     });
     expect(body).not.toContain("href=");
   });
 
   it("escapes HTML in the content", () => {
     const { body } = render(Project, {
-      props: { project: { ...project, description: "<img src=x>" }, home }
+      props: { project: { ...project, description: "<img src=x>" }, base }
     });
     expect(body).not.toContain("<img");
   });
@@ -95,7 +95,7 @@ describe("ProjectPage.svelte", () => {
   const complete = { ...project, demo: "https://demo.example.dev", caseStudy };
 
   it("has one h1, the case study sections and a way back to the projects", () => {
-    const { body } = render(ProjectPage, { props: { project: complete, home } });
+    const { body } = render(ProjectPage, { props: { project: complete, base } });
     expect(body.match(/<h1/g)).toHaveLength(1);
     for (const title of ["The problem", "What it does", "Key decisions", "Stack"])
       expect(body).toContain(title);
@@ -105,7 +105,7 @@ describe("ProjectPage.svelte", () => {
   });
 
   it("links the demo and the code, and shows the screenshot", () => {
-    const { body } = render(ProjectPage, { props: { project: complete, home } });
+    const { body } = render(ProjectPage, { props: { project: complete, base } });
     expect(body).toContain('href="https://demo.example.dev"');
     expect(body).toContain('href="https://example.dev"');
     expect(body).toContain('src="/portfolio/screenshots/demo.png"');
@@ -117,7 +117,7 @@ describe("ProjectPage.svelte", () => {
     const { body } = render(ProjectPage, {
       props: {
         project: { ...complete, repo: undefined, apk: "apk/demo.apk", caseStudy: { ...caseStudy, code } },
-        home
+        base
       }
     });
     expect(body).toContain('href="/portfolio/apk/demo.apk" download');
@@ -128,7 +128,7 @@ describe("ProjectPage.svelte", () => {
 
   it("leaves no gaps without a demo or screenshot", () => {
     const { body } = render(ProjectPage, {
-      props: { project: { ...project, caseStudy: { ...caseStudy, screenshot: undefined } }, home }
+      props: { project: { ...project, caseStudy: { ...caseStudy, screenshot: undefined } }, base }
     });
     expect(body).not.toContain("<img");
     expect(body).not.toContain("live demo");
