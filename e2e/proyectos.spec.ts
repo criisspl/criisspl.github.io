@@ -49,11 +49,17 @@ test.describe("página de un proyecto", () => {
     expect(problemas).toEqual([]);
   });
 
-  test("los enlaces antiguos a /portfolio/ redirigen a la raíz", async ({ page }) => {
-    await page.goto("portfolio/projects/showroom/index.html");
-    await expect(page).toHaveURL("http://localhost:4173/projects/showroom/");
-    await expect(page.getByRole("heading", { level: 1, name: "Showroom" })).toBeVisible();
-  });
+  // Con index.html explícito: `vite preview` no sirve el índice de estas carpetas; GitHub Pages sí.
+  for (const [antigua, nueva] of [
+    ["portfolio/index.html#projects", "/#projects"],
+    ["portfolio/projects/showroom/index.html", "/projects/showroom/"]
+  ] as const) {
+    test(`el enlace antiguo ${antigua} redirige a ${nueva}`, async ({ page }) => {
+      await page.goto(antigua);
+      await expect(page).toHaveURL(`http://localhost:4173${nueva}`);
+      await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
+    });
+  }
 
   test("un slug que no existe muestra el 404", async ({ page }) => {
     await page.goto("projects/no-existe/");

@@ -41,14 +41,15 @@ try {
     console.log(`${carpeta}/index.html prerenderizado`);
   }
 
-  // La web vivía en /portfolio/: sus enlaces antiguos redirigen a la raíz.
+  // La web vivía en /portfolio/: sus enlaces antiguos redirigen a la raíz (el script conserva el #ancla).
+  if (base !== "/") throw new Error('Las redirecciones de /portfolio/ solo valen con base "/"');
   const rutas = ["", ...contenido.proyectos.filter((p) => p.caso).map((p) => `projects/${p.slug}/`)];
   for (const ruta of rutas) {
     const destino = `${base}${ruta}`;
     await mkdir(`dist/portfolio/${ruta}`, { recursive: true });
     await writeFile(
       `dist/portfolio/${ruta}index.html`,
-      `<!doctype html><html lang="en"><head><meta charset="UTF-8"><title>Moved</title><meta name="robots" content="noindex"><meta http-equiv="refresh" content="0; url=${destino}"></head><body><a href="${destino}">This page has moved</a></body></html>\n`
+      `<!doctype html><html lang="en"><head><meta charset="UTF-8"><title>Moved</title><link rel="canonical" href="${destino}"><script>location.replace("${destino}" + location.hash)</script><meta http-equiv="refresh" content="0; url=${destino}"></head><body><a href="${destino}">This page has moved</a></body></html>\n`
     );
   }
 } finally {
