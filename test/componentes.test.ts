@@ -64,6 +64,15 @@ describe("Proyecto.svelte", () => {
     expect(render(Proyecto, { props: { proyecto, inicio } }).body).not.toContain("/projects/");
   });
 
+  it("con APK y sin repo ofrece solo la descarga", () => {
+    const { body } = render(Proyecto, {
+      props: { proyecto: { ...proyecto, enlace: undefined, apk: "apk/demo.apk" }, inicio }
+    });
+    expect(body).toContain('href="/portfolio/apk/demo.apk" download');
+    expect(body).not.toContain("on GitHub");
+    expect(body).not.toContain("data-marcador");
+  });
+
   it("no enlaza un javascript:", () => {
     const { body } = render(Proyecto, {
       props: { proyecto: { ...proyecto, enlace: "javascript:alert(1)" }, inicio }
