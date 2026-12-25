@@ -50,7 +50,8 @@ export const contenido = {
       descripcion:
         "Claude Code plugin with 16 hooks that block force pushes, pushes to main, dangerous rm -rf and secrets in code, tested in CI against 309 red-team cases. Splits each task across Opus, Sonnet and Haiku to spend fewer tokens.",
       tecnologias: ["Shell", "JavaScript", "Python", "GitHub Actions"],
-      enlace: "https://github.com/criisspl/claude-config"
+      enlace: "https://github.com/criisspl/claude-config",
+      demo: "https://criisspl.github.io/claude-config/"
     },
     {
       slug: "job-offer-finder",
