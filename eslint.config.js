@@ -4,7 +4,7 @@ import tseslint from "typescript-eslint";
 import svelte from "eslint-plugin-svelte";
 
 export default [
-  // Solo para los .svelte: el resto lo revisa oxlint (.oxlintrc.json)
+  // Only for .svelte files: oxlint checks the rest (.oxlintrc.json)
   { ignores: ["dist/", "coverage/", "test-results/", "playwright-report/"] },
   js.configs.recommended,
   ...tseslint.configs.strict.map((c) => ({ ...c, files: ["**/*.ts", "**/*.svelte"] })),

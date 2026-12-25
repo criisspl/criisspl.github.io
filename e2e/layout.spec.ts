@@ -5,18 +5,18 @@ test.describe("layout", () => {
     await page.goto("./");
   });
 
-  test("la navegación cabe en una fila en móvil y es una columna en escritorio", async ({ page }, info) => {
-    const enlaces = page.getByRole("navigation", { name: "Main" }).getByRole("link");
-    const tops = await enlaces.evaluateAll((els) =>
+  test("navigation fits in one row on mobile and is a column on desktop", async ({ page }, info) => {
+    const links = page.getByRole("navigation", { name: "Main" }).getByRole("link");
+    const tops = await links.evaluateAll((els) =>
       els.map((el) => Math.round(el.getBoundingClientRect().top))
     );
-    expect(new Set(tops).size).toBe(info.project.name === "movil" ? 1 : tops.length);
+    expect(new Set(tops).size).toBe(info.project.name === "mobile" ? 1 : tops.length);
   });
 
-  test("no hay desbordamiento horizontal", async ({ page }) => {
-    const desborda = await page.evaluate(
+  test("has no horizontal overflow", async ({ page }) => {
+    const overflows = await page.evaluate(
       () => document.documentElement.scrollWidth > document.documentElement.clientWidth
     );
-    expect(desborda).toBe(false);
+    expect(overflows).toBe(false);
   });
 });
