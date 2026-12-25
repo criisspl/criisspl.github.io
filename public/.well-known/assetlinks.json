@@ -1,0 +1,12 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "io.github.criisspl.portfolio",
+      "sha256_cert_fingerprints": [
+        "03:A9:7A:7E:D5:0C:E3:F1:9C:11:12:F1:3D:76:13:8B:DB:7C:2A:6B:99:D3:76:89:B1:D5:ED:D6:B4:23:F4:F1"
+      ]
+    }
+  }
+]

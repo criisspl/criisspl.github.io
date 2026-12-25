@@ -10,7 +10,7 @@ test("el head tiene metadatos, favicon local y sin errores 404", async ({ page }
   await expect(page.locator('meta[name="description"]')).toHaveAttribute("content", /.+/);
   await expect(page.locator('meta[name="theme-color"]')).toHaveAttribute("content", "#14102b");
   await expect(page.locator('meta[property="og:locale"]')).toHaveAttribute("content", "en_US");
-  await expect(page.locator('link[rel="icon"]')).toHaveAttribute("href", "/portfolio/favicon.svg");
+  await expect(page.locator('link[rel="icon"]')).toHaveAttribute("href", "/favicon.svg");
   await page.waitForLoadState("networkidle");
   expect(fallidas).toEqual([]);
 });

@@ -4,7 +4,7 @@ test.describe("página de un proyecto", () => {
   test("se llega desde su tarjeta en la portada", async ({ page }) => {
     await page.goto("./");
     await page.getByRole("link", { name: "Read the Showroom case study" }).click();
-    await expect(page).toHaveURL(/\/portfolio\/projects\/showroom\/$/);
+    await expect(page).toHaveURL(/\/projects\/showroom\/$/);
     await expect(page.getByRole("heading", { level: 1, name: "Showroom" })).toBeVisible();
     await expect(page).toHaveTitle(/^Showroom/);
   });
@@ -26,7 +26,7 @@ test.describe("página de un proyecto", () => {
       .getByRole("navigation", { name: "Breadcrumb" })
       .getByRole("link", { name: "All projects" })
       .click();
-    await expect(page).toHaveURL(/\/portfolio\/#projects$/);
+    await expect(page).toHaveURL(/\/#projects$/);
     await expect(page.getByRole("heading", { level: 2, name: "Projects" })).toBeInViewport();
   });
 
@@ -48,6 +48,18 @@ test.describe("página de un proyecto", () => {
     expect(await captura.evaluate((img: HTMLImageElement) => img.naturalWidth)).toBeGreaterThan(0);
     expect(problemas).toEqual([]);
   });
+
+  // Con index.html explícito: `vite preview` no sirve el índice de estas carpetas; GitHub Pages sí.
+  for (const [antigua, nueva] of [
+    ["portfolio/index.html#projects", "/#projects"],
+    ["portfolio/projects/showroom/index.html", "/projects/showroom/"]
+  ] as const) {
+    test(`el enlace antiguo ${antigua} redirige a ${nueva}`, async ({ page }) => {
+      await page.goto(antigua);
+      await expect(page).toHaveURL(`http://localhost:4173${nueva}`);
+      await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
+    });
+  }
 
   test("un slug que no existe muestra el 404", async ({ page }) => {
     await page.goto("projects/no-existe/");
