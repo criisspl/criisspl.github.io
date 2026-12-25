@@ -4,7 +4,7 @@ test.describe("página de un proyecto", () => {
   test("se llega desde su tarjeta en la portada", async ({ page }) => {
     await page.goto("./");
     await page.getByRole("link", { name: "Read the Showroom case study" }).click();
-    await expect(page).toHaveURL(/\/portfolio\/projects\/showroom\/$/);
+    await expect(page).toHaveURL(/\/projects\/showroom\/$/);
     await expect(page.getByRole("heading", { level: 1, name: "Showroom" })).toBeVisible();
     await expect(page).toHaveTitle(/^Showroom/);
   });
@@ -26,7 +26,7 @@ test.describe("página de un proyecto", () => {
       .getByRole("navigation", { name: "Breadcrumb" })
       .getByRole("link", { name: "All projects" })
       .click();
-    await expect(page).toHaveURL(/\/portfolio\/#projects$/);
+    await expect(page).toHaveURL(/\/#projects$/);
     await expect(page.getByRole("heading", { level: 2, name: "Projects" })).toBeInViewport();
   });
 
@@ -47,6 +47,12 @@ test.describe("página de un proyecto", () => {
     await expect(captura).toBeVisible();
     expect(await captura.evaluate((img: HTMLImageElement) => img.naturalWidth)).toBeGreaterThan(0);
     expect(problemas).toEqual([]);
+  });
+
+  test("los enlaces antiguos a /portfolio/ redirigen a la raíz", async ({ page }) => {
+    await page.goto("portfolio/projects/showroom/index.html");
+    await expect(page).toHaveURL("http://localhost:4173/projects/showroom/");
+    await expect(page.getByRole("heading", { level: 1, name: "Showroom" })).toBeVisible();
   });
 
   test("un slug que no existe muestra el 404", async ({ page }) => {

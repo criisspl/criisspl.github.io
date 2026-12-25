@@ -6,7 +6,7 @@
 
   interface Props {
     proyecto: Proyecto;
-    /** Base del sitio (`/portfolio/`). */
+    /** Base del sitio (`/`). */
     inicio: string;
   }
 

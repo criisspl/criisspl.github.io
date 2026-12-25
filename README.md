@@ -1,6 +1,6 @@
 # Portfolio
 
-[![CI](https://github.com/criisspl/portfolio/actions/workflows/ci.yml/badge.svg)](https://github.com/criisspl/portfolio/actions/workflows/ci.yml)
+[![CI](https://github.com/criisspl/criisspl.github.io/actions/workflows/ci.yml/badge.svg)](https://github.com/criisspl/criisspl.github.io/actions/workflows/ci.yml)
 
 Portfolio personal: una web estática en Svelte 5 con estética pixel tranquila (Calm Pixel), en inglés, publicada en GitHub Pages.
 
@@ -101,7 +101,7 @@ npx playwright install chromium   # solo la primera vez
 npm run e2e                       # build + Playwright
 ```
 
-Playwright arranca `npm run preview` en `http://localhost:4173/portfolio/`. Fuera de CI reutiliza un servidor ya levantado en ese puerto; si el puerto está ocupado por otra cosa, libéralo antes.
+Playwright arranca `npm run preview` en `http://localhost:4173/`. Fuera de CI reutiliza un servidor ya levantado en ese puerto; si el puerto está ocupado por otra cosa, libéralo antes.
 
 ## CI/CD
 
@@ -112,7 +112,7 @@ El workflow `.github/workflows/ci.yml` se ejecuta en `push` a `main`, en PR y a 
 
 Notas de despliegue:
 
-- `base: "/portfolio/"` en `vite.config.ts` es absoluta, para que los recursos también carguen desde `404.html` en rutas anidadas. Si cambia el nombre del repo o se añade dominio propio, hay que cambiarla.
+- `base: "/"` en `vite.config.ts` es absoluta, para que los recursos también carguen desde `404.html` en rutas anidadas. Si cambia el nombre del repo o se añade dominio propio, hay que cambiarla.
 - GitHub Pages sirve `404.html` (copia de `index.html`) en rutas desconocidas; `main.ts` detecta que no es la portada y monta `NoEncontrada`.
 - GitHub Pages requiere repositorio público o un plan que lo permita para repositorios privados.
 

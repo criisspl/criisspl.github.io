@@ -46,8 +46,8 @@ function csp(): Plugin {
 
 export default defineConfig({
   // Absoluta: así los recursos también cargan desde 404.html en rutas anidadas.
-  // Si cambia el nombre del repo o se añade un dominio propio, cambiar aquí.
-  base: "/portfolio/",
+  // El repo es criisspl.github.io, así que se publica en la raíz.
+  base: "/",
   plugins: [svelte(), metadatos(), csp()],
   build: {
     target: ["es2020", "safari15", "chrome90", "firefox94", "edge90"]

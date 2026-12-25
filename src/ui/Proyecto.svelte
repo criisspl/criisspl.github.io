@@ -7,7 +7,7 @@
 
   interface Props {
     proyecto: Proyecto;
-    /** Base del sitio (`/portfolio/`), para enlazar su página. */
+    /** Base del sitio (`/`), para enlazar su página. */
     inicio: string;
   }
 
