@@ -31,7 +31,7 @@ export function dist(a: string, b: string): number {
       explanation:
         "Lightness, chroma and hue decide the family of a garment. It is a pure function that runs on the device, with no AI involved.",
       file: "src/lib/color.ts",
-      code: `export function familia(hex: string | undefined): Familia {
+      code: `export function family(hex: string | undefined): Family {
   const [L, A, B] = lab(hex),
     C = Math.hypot(A, B);
   let h = (Math.atan2(B, A) * 180) / Math.PI;
@@ -54,19 +54,19 @@ export function dist(a: string, b: string): number {
       title: "Blocking SSRF where it matters",
       explanation:
         "Importing an offer means the server opens a link chosen by the user. The check runs inside the DNS lookup of the connection itself, so a public name that resolves to a private IP is rejected.",
-      file: "src/lib/importar/red.ts",
-      code: `function lookupSeguro(resolver: Resolver, permitirPrivadas: boolean) {
+      file: "src/lib/import/network.ts",
+      code: `function safeLookup(resolver: Resolver, allowPrivate: boolean) {
   return (
     host: string,
-    opciones: dns.LookupOptions,
+    options: dns.LookupOptions,
     cb: (err: Error | null, a?: string | dns.LookupAddress[], f?: number) => void,
   ) => {
     resolver(host)
       .then((ips) => {
-        if (ips.length === 0) throw new ErrorDescarga("No se ha encontrado esa dirección.");
-        if (!permitirPrivadas && ips.some(esPrivada))
-          throw new ErrorDescarga("Esa dirección no está permitida.");
-        if (opciones.all)
+        if (ips.length === 0) throw new DownloadError("That address was not found.");
+        if (!allowPrivate && ips.some(isPrivate))
+          throw new DownloadError("That address is not allowed.");
+        if (options.all)
           cb(
             null,
             ips.map((address) => ({ address, family: net.isIP(address) })),
@@ -81,20 +81,20 @@ export function dist(a: string, b: string): number {
       title: "Validating the link first",
       explanation:
         "Only http and https, no embedded credentials and only the standard ports. Every redirect goes through this function again.",
-      file: "src/lib/importar/red.ts",
-      code: `export function urlValida(texto: string, cualquierPuerto = false): URL {
+      file: "src/lib/import/network.ts",
+      code: `export function validUrl(text: string, anyPort = false): URL {
   let u: URL;
   try {
-    u = new URL(texto);
+    u = new URL(text);
   } catch {
-    throw new ErrorDescarga("Eso no parece un enlace.");
+    throw new DownloadError("That does not look like a link.");
   }
   if (u.protocol !== "http:" && u.protocol !== "https:")
-    throw new ErrorDescarga("El enlace tiene que empezar por http o https.");
+    throw new DownloadError("The link has to start with http or https.");
   if (u.username || u.password)
-    throw new ErrorDescarga("El enlace no puede llevar usuario ni contraseña.");
-  if (!cualquierPuerto && u.port && u.port !== (u.protocol === "https:" ? "443" : "80"))
-    throw new ErrorDescarga("Ese puerto no está permitido.");
+    throw new DownloadError("The link cannot include a username or password.");
+  if (!anyPort && u.port && u.port !== (u.protocol === "https:" ? "443" : "80"))
+    throw new DownloadError("That port is not allowed.");
   return u;
 }`
     }
@@ -104,16 +104,14 @@ export function dist(a: string, b: string): number {
       title: "Deriving a key that never leaves the browser",
       explanation:
         "PBKDF2 turns the password into a non-exportable AES-GCM key. The server never receives the password or the key.",
-      file: "src/data/cifrado.ts",
-      code: `async function derivar(contrasena: string, sal: Uint8Array<ArrayBuffer>, iteraciones: number): Promise<CryptoKey> {
-  const base = await crypto.subtle.importKey('raw', new TextEncoder().encode(contrasena), 'PBKDF2', false, [
-    'deriveKey',
-  ])
+      file: "src/data/encryption.ts",
+      code: `async function derive(password: string, salt: Uint8Array<ArrayBuffer>, iterations: number): Promise<CryptoKey> {
+  const base = await crypto.subtle.importKey('raw', new TextEncoder().encode(password), 'PBKDF2', false, ['deriveKey'])
   return crypto.subtle.deriveKey(
-    { name: 'PBKDF2', salt: sal, iterations: iteraciones, hash: 'SHA-256' },
+    { name: 'PBKDF2', salt, iterations, hash: 'SHA-256' },
     base,
     { name: 'AES-GCM', length: 256 },
-    false, // la clave no se puede exportar desde el navegador
+    false, // the key cannot be exported from the browser
     ['encrypt', 'decrypt'],
   )
 }`
@@ -122,23 +120,23 @@ export function dist(a: string, b: string): number {
       title: "Encrypting on every save",
       explanation:
         "Each save uses a new initialization vector, and the envelope version and user are authenticated along with the data, so tampering makes decryption fail.",
-      file: "src/data/cifrado.ts",
-      code: `export async function cifrar(llave: Llave, valor: unknown, usuario?: string): Promise<Sobre> {
+      file: "src/data/encryption.ts",
+      code: `export async function encrypt(vaultKey: VaultKey, value: unknown, user?: string): Promise<Envelope> {
   const iv = crypto.getRandomValues(new Uint8Array(12))
-  const datos = new TextEncoder().encode(JSON.stringify(valor))
-  const cifrado = new Uint8Array(
+  const data = new TextEncoder().encode(JSON.stringify(value))
+  const encrypted = new Uint8Array(
     await crypto.subtle.encrypt(
-      { name: 'AES-GCM', iv, additionalData: datosAdicionales(VERSION_SOBRE, usuario) },
-      llave.clave,
-      datos,
+      { name: 'AES-GCM', iv, additionalData: associatedData(ENVELOPE_VERSION, user) },
+      vaultKey.key,
+      data,
     ),
   )
   return {
-    version: VERSION_SOBRE,
-    sal: llave.sal,
-    iteraciones: llave.iteraciones,
-    iv: aBase64(iv),
-    cifrado: aBase64(cifrado),
+    version: ENVELOPE_VERSION,
+    sal: vaultKey.sal,
+    iteraciones: vaultKey.iteraciones,
+    iv: toBase64(iv),
+    cifrado: toBase64(encrypted),
   }
 }`
     },
@@ -146,19 +144,16 @@ export function dist(a: string, b: string): number {
       title: "A money rule as a pure function",
       explanation:
         "Rules that set a limit share this function: numbers in, status out. That makes them easy to test without a browser or a database.",
-      file: "src/domain/reglas.ts",
-      code: `function tope(base: Omit<Regla, 'progreso' | 'nivel' | 'estado' | 'detalle'>): Regla {
-  const { actual, objetivo } = base
-  const nivel: Nivel = actual <= objetivo ? 'ok' : actual <= objetivo * (1 + TOLERANCIA) ? 'aviso' : 'mal'
+      file: "src/domain/rules.ts",
+      code: `function capRule(base: Omit<Rule, 'progress' | 'level' | 'status' | 'detail'>): Rule {
+  const { current, target } = base
+  const level: Level = current <= target ? 'ok' : current <= target * (1 + TOLERANCE) ? 'aviso' : 'mal'
   return {
     ...base,
-    progreso: ratio(actual, objetivo),
-    nivel,
-    estado: { ok: 'Bien', aviso: 'Al límite', mal: 'Te pasas', info: '' }[nivel],
-    detalle:
-      actual <= objetivo
-        ? \`Te quedan \${fmt(redondear(objetivo - actual))}\`
-        : \`Te pasas \${fmt(redondear(actual - objetivo))}\`,
+    progress: ratio(current, target),
+    level,
+    status: { ok: 'Good', aviso: 'At the limit', mal: 'Over', info: '' }[level],
+    detail: current <= target ? \`\${fmt(round(target - current))} left\` : \`Over by \${fmt(round(current - target))}\`,
   }
 }`
     }
