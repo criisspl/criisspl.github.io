@@ -22,8 +22,8 @@ function contrast(a: string, b: string): number {
 
 // WCAG 2.x AA: 4.5 for normal text, 3 for graphical components (borders).
 const TEXT_PAIRS: [string, string][] = [
-  ["text", "bg"],
-  ["text", "panel"],
+  ["color-text", "bg"],
+  ["color-text", "panel"],
   ["muted", "bg"],
   ["muted", "panel"],
   ["accent", "bg"],
@@ -39,6 +39,6 @@ describe("WCAG AA contrast of the color tokens", () => {
   });
 
   it.each(["bg", "panel"])("border --color-border on --%s >= 3", (bg) => {
-    expect(contrast(color("border"), color(bg))).toBeGreaterThanOrEqual(3);
+    expect(contrast(color("color-border"), color(bg))).toBeGreaterThanOrEqual(3);
   });
 });

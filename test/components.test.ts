@@ -137,7 +137,7 @@ describe("ProjectPage.svelte", () => {
 
 describe("NotFound.svelte", () => {
   it("has an h1 and links to home", () => {
-    const { body } = render(NotFound, { props: { home: "/portfolio/" } });
+    const { body } = render(NotFound, { props: { base: "/portfolio/" } });
     expect(body).toContain("<h1");
     expect(body).toContain('href="/portfolio/"');
   });
