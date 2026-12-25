@@ -14,7 +14,7 @@ export function listarPendientes(contenido: Contenido): string[] {
   contenido.proyectos.forEach((proyecto, i) => {
     revisar(`proyectos[${i}].nombre`, proyecto.nombre);
     revisar(`proyectos[${i}].descripcion`, proyecto.descripcion);
-    revisar(`proyectos[${i}].enlace`, proyecto.enlace);
+    if (proyecto.enlace) revisar(`proyectos[${i}].enlace`, proyecto.enlace);
     if (proyecto.demo !== undefined) revisar(`proyectos[${i}].demo`, proyecto.demo);
     if (proyecto.caso) {
       const { caso } = proyecto;

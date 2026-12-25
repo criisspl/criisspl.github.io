@@ -100,6 +100,20 @@ describe("PaginaProyecto.svelte", () => {
     expect(body).toContain('alt="Pantalla de Demo"');
   });
 
+  it("ofrece la APK y muestra el código, escapado, sin enlazar al repo", () => {
+    const codigo = [{ titulo: "Uno", explicacion: "Qué hace", fichero: "src/a.ts", codigo: "a < b" }];
+    const { body } = render(PaginaProyecto, {
+      props: {
+        proyecto: { ...completo, enlace: undefined, apk: "apk/demo.apk", caso: { ...caso, codigo } },
+        inicio
+      }
+    });
+    expect(body).toContain('href="/portfolio/apk/demo.apk" download');
+    expect(body).toContain("Code highlights");
+    expect(body).toContain("a &lt; b");
+    expect(body).not.toContain("on GitHub");
+  });
+
   it("sin demo ni captura no deja huecos", () => {
     const { body } = render(PaginaProyecto, {
       props: { proyecto: { ...proyecto, caso: { ...caso, captura: undefined } }, inicio }
