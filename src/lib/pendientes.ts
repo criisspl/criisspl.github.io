@@ -20,6 +20,10 @@ export function listarPendientes(contenido: Contenido): string[] {
       const { caso } = proyecto;
       revisar(`proyectos[${i}].caso.problema`, caso.problema);
       caso.funciones.forEach((texto, j) => revisar(`proyectos[${i}].caso.funciones[${j}]`, texto));
+      caso.codigo?.forEach((f, j) => {
+        revisar(`proyectos[${i}].caso.codigo[${j}].titulo`, f.titulo);
+        revisar(`proyectos[${i}].caso.codigo[${j}].explicacion`, f.explicacion);
+      });
       caso.decisiones.forEach((texto, j) => revisar(`proyectos[${i}].caso.decisiones[${j}]`, texto));
     }
     proyecto.tecnologias.forEach((tecnologia, j) => revisar(`proyectos[${i}].tecnologias[${j}]`, tecnologia));
