@@ -1,21 +1,21 @@
 import { defineConfig, type Plugin } from "vitest/config";
 import { svelte } from "@sveltejs/vite-plugin-svelte";
-import { contenido } from "./src/data/contenido.ts";
-import { descripcionDe, escaparHtml, tituloDe } from "./src/lib/metadatos.ts";
+import { content } from "./src/data/content.ts";
+import { descriptionOf, escapeHtml, titleOf } from "./src/lib/metadata.ts";
 
-// Título y descripción salen del fichero de datos: los textos viven solo allí.
-function metadatos(): Plugin {
+// Title and description come from the data file: the texts live only there.
+function metadata(): Plugin {
   return {
-    name: "metadatos",
+    name: "metadata",
     transformIndexHtml(html) {
       return html
-        .replace(/__TITULO__/g, escaparHtml(tituloDe(contenido)))
-        .replace(/__DESCRIPCION__/g, escaparHtml(descripcionDe(contenido)));
+        .replace(/__TITLE__/g, escapeHtml(titleOf(content)))
+        .replace(/__DESCRIPTION__/g, escapeHtml(descriptionOf(content)));
     }
   };
 }
 
-// GitHub Pages no permite cabeceras: la CSP va en un meta, solo en el build (Vite en dev inyecta código en línea).
+// GitHub Pages doesn't allow headers: the CSP goes in a meta tag, in the build only (Vite in dev injects inline code).
 const CSP = [
   "default-src 'self'",
   "script-src 'self'",
@@ -45,16 +45,16 @@ function csp(): Plugin {
 }
 
 export default defineConfig({
-  // Absoluta: así los recursos también cargan desde 404.html en rutas anidadas.
-  // El repo es criisspl.github.io, así que se publica en la raíz.
+  // Absolute, so assets also load from 404.html on nested paths.
+  // The repo is criisspl.github.io, so it is published at the root.
   base: "/",
-  plugins: [svelte(), metadatos(), csp()],
+  plugins: [svelte(), metadata(), csp()],
   build: {
     target: ["es2020", "safari15", "chrome90", "firefox94", "edge90"]
   },
   test: {
     include: ["test/**/*.test.ts"],
-    // El test de tokens lee estilos.css en crudo; por defecto Vitest vacía el CSS.
-    css: { include: [/estilos\.css/] }
+    // The tokens test reads styles.css raw; by default Vitest empties CSS.
+    css: { include: [/styles\.css/] }
   }
 });

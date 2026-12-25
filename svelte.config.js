@@ -1,2 +1,2 @@
-// Svelte 5 solo con runas ($state, $derived, $props…): nada de la sintaxis antigua.
+// Svelte 5 with runes only ($state, $derived, $props…): none of the old syntax.
 export default { compilerOptions: { runes: true } };

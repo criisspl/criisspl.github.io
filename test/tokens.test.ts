@@ -1,18 +1,18 @@
 import { describe, expect, it } from "vitest";
-import css from "../src/ds/estilos.css?raw";
+import css from "../src/ds/styles.css?raw";
 
-const valorDe = (token: string): string | undefined =>
+const valueOf = (token: string): string | undefined =>
   new RegExp(`${token}:\\s*([^;]+);`).exec(css)?.[1]?.trim();
 
-describe("tokens del sistema de diseño", () => {
-  it.each(["--ancho-max", "--espacio-1", "--grosor-borde", "--sombra-pixel", "--toque-min"])(
-    "define %s",
+describe("design system tokens", () => {
+  it.each(["--width-max", "--space-1", "--border-width", "--shadow-pixel", "--touch-min"])(
+    "defines %s",
     (token) => {
-      expect(valorDe(token)).toBeDefined();
+      expect(valueOf(token)).toBeDefined();
     }
   );
 
-  it.each(["--titulo-1", "--titulo-2", "--titulo-3", "--texto-md"])("%s está en rem", (token) => {
-    expect(valorDe(token)).toMatch(/^[\d.]+rem$/);
+  it.each(["--title-1", "--title-2", "--title-3", "--text-md"])("%s is in rem", (token) => {
+    expect(valueOf(token)).toMatch(/^[\d.]+rem$/);
   });
 });

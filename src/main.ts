@@ -1,32 +1,32 @@
 import { mount } from "svelte";
-import "./ds/estilos.css";
+import "./ds/styles.css";
 import App from "./App.svelte";
-import { contenido } from "./data/contenido.ts";
-import { tituloDeProyecto } from "./lib/metadatos.ts";
-import { esPortada, slugDeRuta } from "./lib/ruta.ts";
-import NoEncontrada from "./ui/NoEncontrada.svelte";
-import PaginaProyecto from "./ui/PaginaProyecto.svelte";
+import { content } from "./data/content.ts";
+import { projectTitle } from "./lib/metadata.ts";
+import { isHome, slugFromPath } from "./lib/route.ts";
+import NotFound from "./ui/NotFound.svelte";
+import ProjectPage from "./ui/ProjectPage.svelte";
 
 const base = import.meta.env.BASE_URL;
-const destino = document.getElementById("app");
-if (!destino) throw new Error("Falta el elemento #app en index.html");
+const target = document.getElementById("app");
+if (!target) throw new Error("Missing #app element in index.html");
 
-// Cada página de proyecto se prerenderiza en projects/<slug>/; GitHub Pages sirve 404.html (copia de
-// index.html) en rutas desconocidas.
-if (esPortada(location.pathname, base)) {
-  // El build deja la portada prerenderizada (útil sin JS). Se sustituye por la versión viva: `hydrate`
-  // da `hydration_mismatch` en el build de producción (no en dev), así que se monta de cero.
-  destino.replaceChildren();
-  mount(App, { target: destino });
+// Each project page is prerendered at projects/<slug>/; GitHub Pages serves 404.html (a copy of
+// index.html) for unknown paths.
+if (isHome(location.pathname, base)) {
+  // The build leaves the home page prerendered (useful without JS). It is replaced with the live version: `hydrate`
+  // raises `hydration_mismatch` in the production build (not in dev), so it's mounted from scratch.
+  target.replaceChildren();
+  mount(App, { target });
 } else {
-  const slug = slugDeRuta(location.pathname, base);
-  const proyecto = contenido.proyectos.find((p) => p.slug === slug && p.caso);
-  destino.replaceChildren(); // prerenderizada (página del proyecto) o, en el 404, la portada
-  if (proyecto) {
-    document.title = tituloDeProyecto(proyecto, contenido);
-    mount(PaginaProyecto, { target: destino, props: { proyecto, inicio: base } });
+  const slug = slugFromPath(location.pathname, base);
+  const project = content.projects.find((p) => p.slug === slug && p.caseStudy);
+  target.replaceChildren(); // prerendered (project page) or, on the 404, the home page
+  if (project) {
+    document.title = projectTitle(project, content);
+    mount(ProjectPage, { target, props: { project, home: base } });
   } else {
     document.title = "Page not found";
-    mount(NoEncontrada, { target: destino, props: { inicio: base } });
+    mount(NotFound, { target, props: { home: base } });
   }
 }

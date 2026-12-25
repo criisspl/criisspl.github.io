@@ -8,14 +8,14 @@
   },
   "scripts": {
     "dev": "vite",
-    "build": "vite build && node scripts/copiar-404.mjs && node scripts/prerenderizar.mjs",
+    "build": "vite build && node scripts/copy-404.mjs && node scripts/prerender.mjs",
     "preview": "vite preview --port 4173 --strictPort",
     "lint": "oxlint && eslint --no-error-on-unmatched-pattern \"src/**/*.svelte\" \"src/**/*.svelte.ts\"",
     "format": "oxfmt",
     "format:check": "oxfmt --check",
     "typecheck": "svelte-check --tsconfig ./tsconfig.json --fail-on-warnings",
     "test": "vitest run",
-    "comprobar-marcadores": "node scripts/comprobar-marcadores.mjs",
+    "check-placeholders": "node scripts/check-placeholders.mjs",
     "e2e": "npm run build && playwright test",
     "validate": "npm run lint && npm run format:check && npm run typecheck && npm test && npm run e2e"
   },
