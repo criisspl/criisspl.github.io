@@ -46,9 +46,9 @@ test.describe("home page", () => {
     `);
   });
 
-  test("Showroom is the first project", async ({ page }) => {
+  test("claude-config is the first project", async ({ page }) => {
     const projects = page.getByRole("article");
-    await expect(projects.first().getByRole("heading", { name: "Showroom" })).toBeVisible();
+    await expect(projects.first().getByRole("heading", { name: "claude-config" })).toBeVisible();
   });
 
   test("navigation goes to each section", async ({ page }) => {

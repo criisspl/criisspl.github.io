@@ -33,8 +33,8 @@ describe("placeholders", () => {
 });
 
 describe("content", () => {
-  it("Showroom is the first project", () => {
-    expect(content.projects[0]?.name).toBe("Showroom");
+  it("claude-config and Unveil are the first projects", () => {
+    expect(content.projects.slice(0, 2).map((p) => p.name)).toEqual(["claude-config", "Unveil"]);
   });
 
   it("has no repeated project or contact keys", () => {
