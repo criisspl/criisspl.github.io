@@ -51,6 +51,7 @@ export const content = {
         "Photo editor that fixes light, haze, grain and washed-out skies in one tap. No AI, so it never redraws a face or an object, and photos never leave your device.",
       technologies: ["Rust", "WebAssembly", "TypeScript", "Vite", "Playwright"],
       demo: "https://unveil.santosplazacristina.workers.dev/",
+      apk: "apk/unveil.apk",
       caseStudy: {
         problem:
           "Many automatic photo editors lean on AI, which can change a face or make up detail that was never there. Unveil corrects the photo you took: every pixel is computed from the original ones, so nothing in the scene changes shape.",
