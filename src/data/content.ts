@@ -40,7 +40,7 @@ export const content = {
         code: snippets.showroom,
         screenshot: {
           src: "screenshots/showroom.png",
-          alt: "Showroom on a phone (Spanish UI): the \u201cWhat do I wear?\u201d screen with today\u2019s occasion and weather and a first outfit built from the wardrobe"
+          alt: "Showroom on a phone: the \u201cWhat do I wear?\u201d screen with today\u2019s occasion and weather and a first outfit built from the wardrobe"
         }
       }
     },
@@ -83,7 +83,7 @@ export const content = {
         code: snippets.jobOfferFinder,
         screenshot: {
           src: "screenshots/job-offer-finder.png",
-          alt: "Job offer finder in demo mode on a phone (Spanish UI): offers scored 95 out of 100 with the requirements the profile meets"
+          alt: "Job offer finder in demo mode on a phone: offers scored 95 out of 100 with the requirements the profile meets"
         }
       }
     },
@@ -114,7 +114,7 @@ export const content = {
         code: snippets.financeTracker,
         screenshot: {
           src: "screenshots/finance-tracker.png",
-          alt: "Finance tracker in demo mode (Spanish UI): the month\u2019s income, spending, investment and savings, a breakdown bar by category, and the 6 money rules with a status for each"
+          alt: "Finance tracker in demo mode: the month\u2019s income, spending, investment and savings, a breakdown bar by category, and the money rules with a status for each"
         }
       }
     }
