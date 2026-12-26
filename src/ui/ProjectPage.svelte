@@ -87,7 +87,7 @@
       {#if caseStudy.code?.length}
         <section aria-labelledby="t-code">
           <h2 id="t-code">Code highlights</h2>
-          <p>Real excerpts from the app. A few internal values keep their original Spanish names.</p>
+          <p>Real excerpts from the project. A few internal values keep their original Spanish names.</p>
           {#each caseStudy.code as snippet, i (i)}
             <h3 id={`t-code-${i}`}>{snippet.title}</h3>
             <p>{snippet.explanation}</p>
