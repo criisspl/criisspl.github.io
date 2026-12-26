@@ -107,9 +107,11 @@ export function dist(a: string, b: string): number {
   const { length } = photo.data;
   const pointer = rust.reserve(length);
   new Uint8Array(rust.memory.buffer, pointer, length).set(photo.data);
-  const result = use(pointer);
-  rust.release(pointer, length);
-  return result;
+  try {
+    return use(pointer);
+  } finally {
+    rust.release(pointer, length);
+  }
 }`
     }
   ],
