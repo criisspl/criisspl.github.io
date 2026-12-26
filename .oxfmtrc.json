@@ -4,12 +4,5 @@
   "trailingComma": "none",
   "sortPackageJson": false,
   "svelte": {},
-  "ignorePatterns": [
-    "dist",
-    "node_modules",
-    "package-lock.json",
-    "test-results",
-    "playwright-report",
-    "public/unveil/"
-  ]
+  "ignorePatterns": ["dist", "node_modules", "package-lock.json", "test-results", "playwright-report"]
 }

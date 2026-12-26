@@ -3,7 +3,7 @@
   "env": {
     "builtin": true
   },
-  "ignorePatterns": ["dist/", "coverage/", "test-results/", "playwright-report/", "public/unveil/"],
+  "ignorePatterns": ["dist/", "coverage/", "test-results/", "playwright-report/"],
   "rules": {
     "constructor-super": "error",
     "for-direction": "error",

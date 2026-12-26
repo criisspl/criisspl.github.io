@@ -72,10 +72,6 @@ To fill it in, replace the string with the real text. Nothing else needs to chan
 
 `npm run check-placeholders` lists the pending fields and exits with code 1 if there are any. It only reads `src/data/content.ts`. CI runs it only on `push` to `main`, after `validate`: while there are placeholders, the `validate` job fails on `main` and `deploy` doesn't run, so a half-finished portfolio is never published. It doesn't run on PRs.
 
-## Unveil demo
-
-`public/unveil/` is the built Unveil app, served at `/unveil/` as its live demo. Don't edit it by hand: to update it, run `npm run build` in the Unveil repo and then `node scripts/update-unveil.mjs path/to/unveil` here.
-
 ## Design system
 
 The tokens are in `src/ds/styles.css`. Components don't use their own measurements, only these tokens.
