@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self'; style-src-attr 'unsafe-inline'; font-src 'self'; img-src 'self' blob:; connect-src 'self'; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <title>Unveil · automatic photo editor</title>
+    <meta
+      name="description"
+      content="Fixes light, haze, grain and skies in one tap. No AI, and your photos never leave your device."
+    />
+    <meta name="theme-color" content="#e4e4e2" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#161616" media="(prefers-color-scheme: dark)" />
+    <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png" />
+    <script type="module" crossorigin src="./assets/index-B4zfx-zt.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-DpTvM5GZ.css">
+  </head>
+  <body>
+    <header>
+      <h1>Unveil</h1>
+      <button id="install" hidden>Install app</button>
+      <label class="picker main"
+        >Choose photos<input id="picker" type="file" accept="image/*" multiple
+      /></label>
+    </header>
+    <main>
+      <div>
+        <div id="stage">
+          <div id="frame">
+            <canvas id="before"></canvas>
+            <canvas id="after"></canvas>
+            <span class="tag left">Before</span>
+            <span class="tag right">After</span>
+            <i id="divider"></i>
+            <input id="compare" type="range" value="50" aria-label="Compare before and after" />
+          </div>
+          <span class="tag" id="busy" role="status">Developing…</span>
+        </div>
+        <div id="strip" role="group" aria-label="Photos"></div>
+        <p id="message" role="status">
+          Sample scene. Choose your photos: they are edited on your device and never uploaded.
+        </p>
+      </div>
+      <aside>
+        <button id="save" class="main">Save this photo</button>
+        <button id="save-all" hidden>Save all (.zip)</button>
+        <div id="sliders"></div>
+        <div class="pair">
+          <button id="rotate">Rotate 90°</button>
+          <button id="reset">Automatic</button>
+        </div>
+        <button id="dust" aria-pressed="false">Remove dust spots</button>
+        <button id="apply-all" hidden>Use these settings on all</button>
+      </aside>
+    </main>
+  </body>
+</html>
