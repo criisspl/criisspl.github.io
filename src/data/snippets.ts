@@ -49,6 +49,72 @@ export function dist(a: string, b: string): number {
 }`
     }
   ],
+  unveil: [
+    {
+      title: "Spreading the tones of a burnt sky",
+      explanation:
+        "An almost white sky squeezes its clouds into a few levels. This solves a one-dimensional optimal transport with a bounded slope: tones spread where the photo has most of them, without exaggerating noise.",
+      file: "engine/src/math.rs",
+      code: `pub fn transport_curve(histogram: &mut [f64], max_slope: f64, passes: usize, from: f32, to: f32) -> Plane {
+    let bins = histogram.len() - 1;
+    let total: f64 = histogram.iter().sum();
+    let limit = total / bins as f64 * max_slope;
+    for _ in 0..passes {
+        let mut excess = 0.0;
+        for v in histogram.iter_mut().filter(|v| **v > limit) {
+            excess += *v - limit;
+            *v = limit;
+        }
+        histogram.iter_mut().for_each(|v| *v += excess / (bins + 1) as f64);
+    }
+    let mut sum = 0.0;
+    histogram
+        .iter()
+        .enumerate()
+        .map(|(k, v)| {
+            sum += v;
+            let even = k as f64 / bins as f64;
+            let share = if total > 0.0 { sum / total } else { even };
+            from + (to - from) * (0.45 * even + 0.55 * share) as f32
+        })
+        .collect()
+}`
+    },
+    {
+      title: "Telling dust from the sky behind it",
+      explanation:
+        "A dust spot is darker than everything around it. Averaging opposite points cancels the gradient of the sky, so what is left is the spot itself, and it has to show in every direction.",
+      file: "engine/src/dust.rs",
+      code: `fn darkness(&self, blurred: &[f32], x: usize, y: usize, r: f32) -> Option<(f32, f32, f32)> {
+    const DIRECTIONS: usize = 8;
+    let centre = blurred[y * self.w + x];
+    let (mut sum, mut min, mut max) = (0.0, f32::INFINITY, f32::NEG_INFINITY);
+    for k in 0..DIRECTIONS {
+        let v = self.opposite(blurred, x, y, PI * k as f32 / DIRECTIONS as f32, r * 2.0)? - centre;
+        sum += v;
+        min = min.min(v);
+        max = max.max(v);
+    }
+    Some((sum / DIRECTIONS as f32, min, max - min))
+}`
+    },
+    {
+      title: "Lending a photo to Rust",
+      explanation:
+        "The TypeScript side copies the pixels into WebAssembly memory, runs an operation and then gives the memory back.",
+      file: "src/engine/index.ts",
+      code: `function withPhoto<T>(photo: Pixels, use: (pointer: number) => T): T {
+  const { length } = photo.data;
+  const pointer = rust.reserve(length);
+  new Uint8Array(rust.memory.buffer, pointer, length).set(photo.data);
+  try {
+    return use(pointer);
+  } finally {
+    rust.release(pointer, length);
+  }
+}`
+    }
+  ],
   jobOfferFinder: [
     {
       title: "Blocking SSRF where it matters",

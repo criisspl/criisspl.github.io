@@ -45,6 +45,40 @@ export const content = {
       }
     },
     {
+      slug: "unveil",
+      name: "Unveil",
+      description:
+        "Photo editor that fixes light, haze, grain and washed-out skies in one tap. No AI, so it never redraws a face or an object, and photos never leave your device.",
+      technologies: ["Rust", "WebAssembly", "TypeScript", "Vite", "Playwright"],
+      demo: "https://unveil.santosplazacristina.workers.dev/",
+      apk: "apk/unveil.apk",
+      caseStudy: {
+        problem:
+          "Many automatic photo editors lean on AI, which can change a face or make up detail that was never there. Unveil corrects the photo you took: every pixel is computed from the original ones, so nothing in the scene changes shape.",
+        features: [
+          "Edits one or many photos on its own, with a slider to compare before and after.",
+          "Lifts dark and backlit photos, removes the haze of lens flares, cleans grain and brings clouds back to almost white skies.",
+          "Seven sliders to adjust the result, and one button to use the same settings on every photo.",
+          "Tap a dust spot and it disappears; the same point of the sensor is checked in the other photos too.",
+          "Saves at up to 16 megapixels, one by one or all in a zip, keeping the date, camera and place of the original.",
+          "Installable as an app from the browser and works offline."
+        ],
+        decisions: [
+          "Classic image processing instead of AI: asymmetric least squares for haze, non-local means and wavelets for grain, and optimal transport for skies.",
+          "Noise is measured in each photo. Real grain also dirties the color while texture does not, which keeps rock, fabric and hair from being smoothed away.",
+          "The engine is Rust compiled to WebAssembly: 2 to 6 times faster than the same engine in TypeScript, with differences the eye cannot see.",
+          "It runs in a Web Worker, so the page does not freeze, and it has no Rust dependencies.",
+          "Dust removal starts with your tap: a fully automatic version also deleted clouds and icebergs.",
+          "No server, no accounts and nothing stored. A strict Content Security Policy only lets the page load its own files."
+        ],
+        code: snippets.unveil,
+        screenshot: {
+          src: "screenshots/unveil.webp",
+          alt: "Unveil on a phone: a sample bar scene, hazy and gray on the left half and clean with deep reds on the right half, with the save button and the first sliders below"
+        }
+      }
+    },
+    {
       slug: "claude-config",
       name: "claude-config",
       description:
