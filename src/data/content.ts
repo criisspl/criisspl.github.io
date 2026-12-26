@@ -73,7 +73,7 @@ export const content = {
         ],
         code: snippets.unveil,
         screenshot: {
-          src: "screenshots/unveil.png",
+          src: "screenshots/unveil.webp",
           alt: "Unveil on a phone: a sample bar scene, hazy and gray on the left half and clean with deep reds on the right half, with the save button and the first sliders below"
         }
       }
