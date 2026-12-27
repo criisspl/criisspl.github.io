@@ -25,7 +25,6 @@
 
   <main id="content" tabindex="-1">
     <header class="page-header">
-      <p class="brand">project</p>
       <h1>{project.name}</h1>
       <p class="summary">{project.description}</p>
       <p class="actions">
@@ -54,6 +53,8 @@
           <img
             src={`${base}${caseStudy.screenshot.src}`}
             alt={caseStudy.screenshot.alt}
+            width={caseStudy.screenshot.width}
+            height={caseStudy.screenshot.height}
             loading="lazy"
             decoding="async"
           />
@@ -157,11 +158,6 @@
   }
   .page-header {
     padding: var(--space-8) 0 var(--space-8);
-  }
-  .brand {
-    color: var(--accent);
-    font: 700 var(--text-sm) / 1.4 var(--mono);
-    margin: 0 0 var(--space-2);
   }
   h1 {
     color: var(--color-text);

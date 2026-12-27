@@ -10,7 +10,7 @@ const caseStudy: CaseStudy = {
   problem: "A problem",
   features: ["Does A", "Does B"],
   decisions: ["I chose C"],
-  screenshot: { src: "screenshots/demo.png", alt: "Demo screen" }
+  screenshot: { src: "screenshots/demo.png", width: 780, height: 1688, alt: "Demo screen" }
 };
 const project: ProjectData = {
   slug: "demo",
@@ -35,7 +35,7 @@ describe("Project.svelte", () => {
     expect(linked).toContain('href="https://example.dev"');
     expect(linked).toContain('target="_blank"');
     expect(linked).toContain('rel="noopener noreferrer"');
-    expect(linked).toContain("View Demo on GitHub");
+    expect(linked).toMatch(/>Code<span class="sr"> of Demo on GitHub</);
     const pending = render(Project, {
       props: { project: { ...project, repo: "TODO: link" }, base }
     }).body;
@@ -48,7 +48,7 @@ describe("Project.svelte", () => {
       props: { project: { ...project, demo: "https://demo.example.dev" }, base }
     });
     expect(body).toContain('href="https://demo.example.dev"');
-    expect(body).toContain("Try Demo live");
+    expect(body).toMatch(/>Live demo<span class="sr"> of Demo</);
     expect(body.indexOf("demo.example.dev")).toBeLessThan(body.indexOf('href="https://example.dev"'));
   });
 
@@ -56,14 +56,14 @@ describe("Project.svelte", () => {
     "does not link the demo if it is %s",
     (demo) => {
       const { body } = render(Project, { props: { project: { ...project, demo }, base } });
-      expect(body).not.toContain("Try Demo live");
+      expect(body).not.toContain("Live demo");
     }
   );
 
   it("links to its case study only if it has one", () => {
     const withCase = render(Project, { props: { project: { ...project, caseStudy }, base } }).body;
     expect(withCase).toContain('href="/portfolio/projects/demo/"');
-    expect(withCase).toContain("Read the Demo case study");
+    expect(withCase).toMatch(/>Case study<span class="sr"> of Demo</);
     expect(render(Project, { props: { project, base } }).body).not.toContain("/projects/");
   });
 

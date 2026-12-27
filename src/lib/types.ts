@@ -1,6 +1,9 @@
 /** App screenshot; `src` is relative to `public/` (without the base). */
 export interface Screenshot {
   src: string;
+  /** Real size in pixels: the browser reserves the space before the image loads. */
+  width: number;
+  height: number;
   alt: string;
 }
 
