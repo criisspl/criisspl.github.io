@@ -41,6 +41,8 @@ export const content = {
         code: snippets.claudeConfig,
         screenshot: {
           src: "screenshots/claude-config.webp",
+          width: 780,
+          height: 1688,
           alt: "claude-config demo page on a phone: a lowered barrier blocks the command git push --force, with buttons below to try other commands"
         }
       }
@@ -75,6 +77,8 @@ export const content = {
         code: snippets.unveil,
         screenshot: {
           src: "screenshots/unveil.webp",
+          width: 780,
+          height: 1688,
           alt: "Unveil on a phone: a sample bar scene, hazy and gray on the left half and clean with deep reds on the right half, with the save button and the first sliders below"
         }
       }
@@ -108,6 +112,8 @@ export const content = {
         code: snippets.showroom,
         screenshot: {
           src: "screenshots/showroom.png",
+          width: 780,
+          height: 1688,
           alt: "Showroom on a phone: the \u201cWhat do I wear?\u201d screen with today\u2019s occasion and weather and a first outfit built from the wardrobe"
         }
       }
@@ -142,6 +148,8 @@ export const content = {
         code: snippets.jobOfferFinder,
         screenshot: {
           src: "screenshots/job-offer-finder.png",
+          width: 780,
+          height: 1688,
           alt: "Job offer finder in demo mode on a phone: offers scored 95 out of 100 with the requirements the profile meets"
         }
       }
@@ -174,6 +182,8 @@ export const content = {
         codeNote: "A few internal values keep their original Spanish names.",
         screenshot: {
           src: "screenshots/finance-tracker.png",
+          width: 1100,
+          height: 1400,
           alt: "Finance tracker in demo mode: the month\u2019s income, spending, investment and savings, a breakdown bar by category, and the money rules with a status for each"
         }
       }

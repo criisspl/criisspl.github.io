@@ -16,6 +16,7 @@
   const demo = $derived(project.demo ? publicHref(project.demo) : null);
 </script>
 
+<!-- The hidden texts are template strings to keep their leading space: Svelte would trim it and glue both words. -->
 <article class="card">
   <h3>{project.name}</h3>
   <p>{project.description}</p>
@@ -27,18 +28,20 @@
   </ul>
   <p class="links">
     {#if project.caseStudy}
-      <a class="content-link" href={projectPath(project.slug, base)}>Read the {project.name} case study</a>
+      <a class="content-link" href={projectPath(project.slug, base)}
+        >Case study<span class="sr">{` of ${project.name}`}</span></a
+      >
     {/if}
     {#if demo}
-      <ExternalLink href={demo}>Try {project.name} live</ExternalLink>
+      <ExternalLink href={demo}>Live demo<span class="sr">{` of ${project.name}`}</span></ExternalLink>
     {/if}
     {#if project.apk}
       <a class="content-link" href={`${base}${project.apk}`} download
-        >Download {project.name} for Android (APK)</a
+        >Android APK<span class="sr">{` for ${project.name}`}</span></a
       >
     {/if}
     {#if href}
-      <ExternalLink {href}>View {project.name} on GitHub</ExternalLink>
+      <ExternalLink {href}>Code<span class="sr">{` for ${project.name}, on GitHub`}</span></ExternalLink>
     {:else if project.repo}
       <PlaceholderText text={project.repo} />
     {/if}

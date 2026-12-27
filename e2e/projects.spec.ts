@@ -1,9 +1,10 @@
 import { expect, test } from "@playwright/test";
+import { content } from "../src/data/content.ts";
 
 test.describe("project page", () => {
   test("is reached from its card on the home page", async ({ page }) => {
     await page.goto("./");
-    await page.getByRole("link", { name: "Read the Showroom case study" }).click();
+    await page.getByRole("link", { name: "Case study of Showroom" }).click();
     await expect(page).toHaveURL(/\/projects\/showroom\/$/);
     await expect(page.getByRole("heading", { level: 1, name: "Showroom" })).toBeVisible();
     await expect(page).toHaveTitle(/^Showroom/);
@@ -48,6 +49,24 @@ test.describe("project page", () => {
     expect(await screenshot.evaluate((img: HTMLImageElement) => img.naturalWidth)).toBeGreaterThan(0);
     expect(problems).toEqual([]);
   });
+
+  for (const { slug } of content.projects.filter((p) => p.caseStudy?.screenshot)) {
+    test(`the ${slug} screenshot declares its real size, so the page does not jump`, async ({ page }) => {
+      await page.goto(`projects/${slug}/`);
+      const screenshot = page.locator("figure img");
+      await screenshot.scrollIntoViewIfNeeded();
+      await expect
+        .poll(() =>
+          screenshot.evaluate(
+            (img: HTMLImageElement) =>
+              img.naturalWidth > 0 &&
+              Number(img.getAttribute("width")) === img.naturalWidth &&
+              Number(img.getAttribute("height")) === img.naturalHeight
+          )
+        )
+        .toBe(true);
+    });
+  }
 
   // With an explicit index.html: `vite preview` does not serve the index of these folders; GitHub Pages does.
   for (const [oldPath, newPath] of [
