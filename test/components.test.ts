@@ -35,7 +35,7 @@ describe("Project.svelte", () => {
     expect(linked).toContain('href="https://example.dev"');
     expect(linked).toContain('target="_blank"');
     expect(linked).toContain('rel="noopener noreferrer"');
-    expect(linked).toMatch(/>Code<span class="sr"> of Demo on GitHub</);
+    expect(linked).toMatch(/>Code<span class="sr"> for Demo, on GitHub</);
     const pending = render(Project, {
       props: { project: { ...project, repo: "TODO: link" }, base }
     }).body;
@@ -72,6 +72,7 @@ describe("Project.svelte", () => {
       props: { project: { ...project, repo: undefined, apk: "apk/demo.apk" }, base }
     });
     expect(body).toContain('href="/portfolio/apk/demo.apk" download');
+    expect(body).toMatch(/>Android APK<span class="sr"> for Demo</);
     expect(body).not.toContain("on GitHub");
     expect(body).not.toContain("data-placeholder");
   });
