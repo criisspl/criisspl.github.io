@@ -1,7 +1,67 @@
-// Snippets copied verbatim from each app's (private) repo: if they change there, they have to be copied again.
+// Snippets copied verbatim from each project's repo (some are private): if they change there, they have to be copied again.
 import type { CodeSnippet } from "../lib/types.ts";
 
 export const snippets = {
+  claudeConfig: [
+    {
+      title: "Every guard has to pass 309 cases",
+      explanation:
+        "The test runs the real hooks against a list of commands and secrets. It fails if something dangerous gets through, and also if something harmless is blocked.",
+      file: "tests/redteam.test.mjs",
+      code: `test("red-team: no case slips through and none is a false positive", () => {
+  const leaks = [], fakes = [];
+  let n = 0;
+  const check = (expected, status, label) => {
+    n++;
+    const blocks = status === 2;
+    if (expected === "block" && !blocks) leaks.push(label);
+    if (expected === "allow" && blocks) fakes.push(label);
+  };
+  for (const [hook, expected, command] of read("commands.tsv")) {
+    check(expected, runCommand(hook, { command: command }), \`\${hook}: \${command}\`);
+  }
+  for (const [filePath, expected, content] of read("secrets.tsv")) {
+    check(expected, runCommand("no-secret-leak.sh", { file_path: filePath, content: expand(content) }), \`\${filePath}: \${content}\`);
+  }
+  console.log(\`\${n} cases, \${leaks.length} leaks, \${fakes.length} false positives\`);
+  if (leaks.length) console.log("LEAKS:\\n  " + leaks.join("\\n  "));
+  if (fakes.length) console.log("FALSE POSITIVES:\\n  " + fakes.join("\\n  "));
+  assert.equal(leaks.length, 0);
+  assert.equal(fakes.length, 0);
+});`
+    },
+    {
+      title: "Blocking only what loses work",
+      explanation:
+        "git restore . throws away your changes, but with --staged it only unstages them. The hook tells them apart instead of blocking both.",
+      file: "hooks/git-safety.sh",
+      code: `if echo "$bare" | grep -qP "\${G}restore\\\\s+(-\\\\S+\\\\s+)*(--\\\\s+)?\\\\.(\\\\s|\\$|[;&|])"; then
+  # restore --staged . only unstages; with --worktree/-W it does discard
+  if ! echo "$bare" | grep -qP "\${G}restore\\\\s.*(--staged|\\\\s-S\\\\b)" || echo "$bare" | grep -qP "\${G}restore\\\\s.*(--worktree|\\\\s-W\\\\b)"; then
+    echo "Blocked: git restore . discards all changes" >&2
+    exit 2
+  fi
+fi`
+    },
+    {
+      title: "Finding secrets without breaking tests",
+      explanation:
+        "Test and example files skip the generic patterns, which would match made-up values. Real key formats (AWS, GitHub, Anthropic…) are blocked everywhere.",
+      file: "hooks/lib/secret-patterns",
+      code: `find_secret() {
+  local i g
+  for i in "\${!SECRET_REGEXES[@]}"; do
+    if [[ "\${2:-}" == providers-only ]]; then
+      for g in "\${SECRET_GENERIC_IDX[@]}"; do [[ $g == "$i" ]] && continue 2; done
+    fi
+    if grep -qP -e "\${SECRET_REGEXES[$i]}" <<<"$1"; then
+      echo "\${SECRET_LABELS[$i]}"; return 0
+    fi
+  done
+  return 1
+}`
+    }
+  ],
   showroom: [
     {
       title: "Measuring color the way eyes do",

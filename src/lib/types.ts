@@ -8,7 +8,7 @@ export interface Screenshot {
 export interface CodeSnippet {
   title: string;
   explanation: string;
-  /** File path in the app's repo. */
+  /** File path in the project's repo. */
   file: string;
   code: string;
 }
@@ -19,6 +19,8 @@ export interface CaseStudy {
   features: string[];
   decisions: string[];
   code?: CodeSnippet[];
+  /** Extra sentence above the code, if something in it needs explaining. */
+  codeNote?: string;
   screenshot?: Screenshot;
 }
 
