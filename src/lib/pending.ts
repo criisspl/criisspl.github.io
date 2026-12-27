@@ -24,6 +24,7 @@ export function listPending(content: Content): string[] {
         check(`projects[${i}].caseStudy.code[${j}].title`, f.title);
         check(`projects[${i}].caseStudy.code[${j}].explanation`, f.explanation);
       });
+      if (caseStudy.codeNote) check(`projects[${i}].caseStudy.codeNote`, caseStudy.codeNote);
       caseStudy.decisions.forEach((text, j) => check(`projects[${i}].caseStudy.decisions[${j}]`, text));
     }
     project.technologies.forEach((technology, j) => check(`projects[${i}].technologies[${j}]`, technology));

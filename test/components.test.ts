@@ -126,6 +126,16 @@ describe("ProjectPage.svelte", () => {
     expect(body).not.toContain("on GitHub");
   });
 
+  it("adds the note about the code only to the project that has one", () => {
+    const code = [{ title: "One", explanation: "What it does", file: "src/a.ts", code: "a" }];
+    const page = (codeNote?: string) =>
+      render(ProjectPage, {
+        props: { project: { ...complete, caseStudy: { ...caseStudy, code, codeNote } }, base }
+      }).body.replace(/<!--.*?-->/g, "");
+    expect(page("Names in Spanish.")).toContain(">Real excerpts from the project. Names in Spanish.</p>");
+    expect(page()).toContain(">Real excerpts from the project.</p>");
+  });
+
   it("leaves no gaps without a demo or screenshot", () => {
     const { body } = render(ProjectPage, {
       props: { project: { ...project, caseStudy: { ...caseStudy, screenshot: undefined } }, base }

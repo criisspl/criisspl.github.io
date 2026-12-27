@@ -171,6 +171,7 @@ export const content = {
           "The rules are pure functions in a single file, tested with Vitest without a browser or a database."
         ],
         code: snippets.financeTracker,
+        codeNote: "A few internal values keep their original Spanish names.",
         screenshot: {
           src: "screenshots/finance-tracker.png",
           alt: "Finance tracker in demo mode: the month\u2019s income, spending, investment and savings, a breakdown bar by category, and the money rules with a status for each"
